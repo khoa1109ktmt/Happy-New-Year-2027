@@ -102,7 +102,7 @@ document.getElementById('burst').addEventListener('click',()=>{
  for(let i=0;i<5;i++)launch(w*(.12+Math.random()*.76),h*(.12+Math.random()*.42));
  burst(w*(.2+Math.random()*.6),h*(.12+Math.random()*.35),170,1.2);
 });
-document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}window.location.href='greeting.html?name='+encodeURIComponent(name);});
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}const target=new URL('./greeting.html',window.location.href);target.searchParams.set('name',name);window.location.assign(target.href);});
 let playing=true;
 const soundButton=document.getElementById('sound');
 const musicFrame=document.getElementById('musicFrame');
