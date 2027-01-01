@@ -105,6 +105,14 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-side-right .peach-branch{transform:scaleX(-1)}
 @media(max-width:680px){.tet-side{display:none}}
 
+
+/* Fuller rounded lanterns and lush peach/apricot blossom branches */
+.side-lantern{width:clamp(72px,8vw,104px);margin-top:30px}
+.tet-couplet{height:clamp(210px,32vh,290px);width:42px}
+.tet-couplet span{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;justify-content:space-around;height:100%;font-size:14px;letter-spacing:.08em;line-height:1.15}
+.tet-couplet span i{font-style:normal;display:block}
+.peach-branch{width:clamp(125px,12vw,175px);max-height:225px;bottom:10px}
+
 </style>
 </head>
 <body>
@@ -115,21 +123,21 @@ button:hover{border-color:var(--gold);background:#292317}
 <div class="tet-side tet-side-left" aria-hidden="true">
   <svg class="side-lantern" viewBox="0 0 100 150">
     <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
-    <path d="M35 18H65L70 31V84L61 98H39L30 84V31Z" fill="#17120c" stroke="#d8bd83" stroke-width="2"/>
-    <path d="M35 27Q50 18 65 27V82Q50 94 35 82Z" fill="#3b1c12" stroke="#9b713b"/>
-    <path d="M50 27V87M35 54H65" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
-    <path d="M40 98H60L56 108H44Z" fill="#d8bd83"/>
-    <path d="M50 108V139M44 112L50 120L56 112" stroke="#d8bd83" stroke-width="2" fill="none"/>
-    <path d="M41 48Q50 38 59 48Q50 58 41 48Z" fill="#e6cd91" opacity=".9"/>
+    <path d="M50 17C35 17 25 27 25 43V73C25 91 36 101 50 101S75 91 75 73V43C75 27 65 17 50 17Z" fill="#17120c" stroke="#d8bd83" stroke-width="2.5"/>
+    <path d="M30 38Q30 24 50 23Q70 24 70 38V75Q70 93 50 94Q30 93 30 75Z" fill="#3b1c12" stroke="#9b713b"/>
+    <path d="M50 25V95M30 43H70M28 73H72" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
+    <path d="M39 101H61L57 111H43Z" fill="#d8bd83"/>
+    <path d="M50 111V142M43 115L50 124L57 115" stroke="#d8bd83" stroke-width="2" fill="none"/>
+    <path d="M39 49Q50 35 61 49Q50 63 39 49Z" fill="#e6cd91" opacity=".9"/>
   </svg>
-  <div class="tet-couplet"><span>TÂN NIÊN VẠN PHÚC</span></div>
+  <div class="tet-couplet"><span><i>TÂN</i><i>NIÊN</i><i>VẠN</i><i>PHÚC</i></span></div>
   <svg class="peach-branch" viewBox="0 0 150 180">
     <path d="M8 170Q43 126 55 91T130 12M55 91Q29 78 17 48M78 57Q105 63 124 83M99 34Q88 18 91 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
-    <g fill="#d8bd83" stroke="#f1e6ca" stroke-width="1.2">
-      <circle cx="17" cy="48" r="6"/><circle cx="27" cy="57" r="6"/><circle cx="14" cy="62" r="5"/>
-      <circle cx="124" cy="83" r="6"/><circle cx="133" cy="73" r="5"/><circle cx="114" cy="72" r="5"/>
-      <circle cx="91" cy="5" r="5"/><circle cx="102" cy="14" r="5"/><circle cx="84" cy="17" r="5"/>
-      <circle cx="67" cy="77" r="5"/><circle cx="77" cy="83" r="5"/>
+    <g fill="#e8a9b4" stroke="#f7d9d6" stroke-width="1.1">
+      <circle cx="17" cy="48" r="7"/><circle cx="27" cy="57" r="7"/><circle cx="14" cy="62" r="6"/>
+      <circle cx="124" cy="83" r="7"/><circle cx="133" cy="73" r="6"/><circle cx="114" cy="72" r="6"/>
+      <circle cx="91" cy="5" r="6"/><circle cx="102" cy="14" r="6"/><circle cx="84" cy="17" r="6"/>
+      <circle cx="67" cy="77" r="6"/><circle cx="77" cy="83" r="6"/>
     </g>
     <g fill="#9f4935"><circle cx="22" cy="53" r="2"/><circle cx="124" cy="77" r="2"/><circle cx="93" cy="12" r="2"/></g>
   </svg>
@@ -137,21 +145,21 @@ button:hover{border-color:var(--gold);background:#292317}
 <div class="tet-side tet-side-right" aria-hidden="true">
   <svg class="side-lantern" viewBox="0 0 100 150">
     <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
-    <path d="M35 18H65L70 31V84L61 98H39L30 84V31Z" fill="#17120c" stroke="#d8bd83" stroke-width="2"/>
-    <path d="M35 27Q50 18 65 27V82Q50 94 35 82Z" fill="#3b1c12" stroke="#9b713b"/>
-    <path d="M50 27V87M35 54H65" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
-    <path d="M40 98H60L56 108H44Z" fill="#d8bd83"/>
-    <path d="M50 108V139M44 112L50 120L56 112" stroke="#d8bd83" stroke-width="2" fill="none"/>
-    <path d="M50 39L60 54L50 69L40 54Z" fill="#e6cd91" opacity=".9"/>
+    <path d="M50 17C35 17 25 27 25 43V73C25 91 36 101 50 101S75 91 75 73V43C75 27 65 17 50 17Z" fill="#17120c" stroke="#d8bd83" stroke-width="2.5"/>
+    <path d="M30 38Q30 24 50 23Q70 24 70 38V75Q70 93 50 94Q30 93 30 75Z" fill="#3b1c12" stroke="#9b713b"/>
+    <path d="M50 25V95M30 43H70M28 73H72" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
+    <path d="M39 101H61L57 111H43Z" fill="#d8bd83"/>
+    <path d="M50 111V142M43 115L50 124L57 115" stroke="#d8bd83" stroke-width="2" fill="none"/>
+    <path d="M50 36Q65 51 50 68Q35 51 50 36Z" fill="#e6cd91" opacity=".9"/>
   </svg>
-  <div class="tet-couplet"><span>XUÂN ĐẾN AN KHANG</span></div>
+  <div class="tet-couplet"><span><i>XUÂN</i><i>ĐẾN</i><i>AN</i><i>KHANG</i></span></div>
   <svg class="peach-branch" viewBox="0 0 150 180">
     <path d="M142 170Q107 126 95 91T20 12M95 91Q121 78 133 48M72 57Q45 63 26 83M51 34Q62 18 59 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
-    <g fill="#d8bd83" stroke="#f1e6ca" stroke-width="1.2">
-      <circle cx="133" cy="48" r="6"/><circle cx="123" cy="57" r="6"/><circle cx="136" cy="62" r="5"/>
-      <circle cx="26" cy="83" r="6"/><circle cx="17" cy="73" r="5"/><circle cx="36" cy="72" r="5"/>
-      <circle cx="59" cy="5" r="5"/><circle cx="48" cy="14" r="5"/><circle cx="66" cy="17" r="5"/>
-      <circle cx="83" cy="77" r="5"/><circle cx="73" cy="83" r="5"/>
+    <g fill="#e8a9b4" stroke="#f7d9d6" stroke-width="1.1">
+      <circle cx="133" cy="48" r="7"/><circle cx="123" cy="57" r="7"/><circle cx="136" cy="62" r="6"/>
+      <circle cx="26" cy="83" r="7"/><circle cx="17" cy="73" r="6"/><circle cx="36" cy="72" r="6"/>
+      <circle cx="59" cy="5" r="6"/><circle cx="48" cy="14" r="6"/><circle cx="66" cy="17" r="6"/>
+      <circle cx="83" cy="77" r="6"/><circle cx="73" cy="83" r="6"/>
     </g>
     <g fill="#9f4935"><circle cx="128" cy="53" r="2"/><circle cx="26" cy="77" r="2"/><circle cx="57" cy="12" r="2"/></g>
   </svg>
