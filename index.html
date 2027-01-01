@@ -31,9 +31,9 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 .signature{margin-top:44px;color:#a99b7d;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .signature b{display:block;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:24px;letter-spacing:.08em;font-weight:500;margin-top:8px;text-transform:none}
 .actions{position:fixed;z-index:4;right:22px;top:20px;display:flex;align-items:center;gap:9px}
-.site-visits{margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;padding:6px 12px;border:1px solid #b99a5b55;border-radius:99px;background:#12120fbd;backdrop-filter:blur(10px);color:#d8bd83;min-height:38px}
+.site-visits{margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;color:#d8bd83;min-height:0}
 .site-visits-label{font-size:9px;letter-spacing:.12em;color:#b9a77e;white-space:nowrap}
-.site-visits .counterapi{min-height:24px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;white-space:nowrap}
+.site-visits .counterapi{min-height:24px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:400!important;white-space:nowrap}.site-visits-label,.site-visits .counterapi *{font-weight:400!important}
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
@@ -59,9 +59,9 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-unit span{display:block;margin-top:5px;color:#b9a77e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:560px){.tet-countdown{margin-top:20px;padding:13px 10px 11px}.tet-clock{gap:5px}.tet-unit{padding:8px 2px 7px}.tet-unit strong{font-size:23px}.tet-unit span{font-size:7px;letter-spacing:.07em}.signature{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.site-visits{margin:20px auto 0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#d8bd83}
+.site-visits{margin:20px auto 0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#d8bd83;border:0;background:transparent;box-shadow:none}
 .site-visits-label{font-size:9px;letter-spacing:.22em;color:#a99b7d}
-.site-visits .counterapi{min-height:30px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px}
+.site-visits .counterapi{min-height:30px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:400!important}.site-visits-label,.site-visits .counterapi *{font-weight:400!important}
 
 
 /* Enlarge the lower greeting and countdown area by about 20% */
