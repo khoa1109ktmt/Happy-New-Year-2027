@@ -41,8 +41,8 @@ button:hover{border-color:var(--gold);background:#292317}
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<div class="actions"><button id="sound" type="button" aria-pressed="false">♫ Phát Take Me To Your Heart</button><button id="burst" type="button">✦ Pháo hoa</button></div>
-<div class="music-frame" id="musicFrame" aria-label="Trình phát Take Me To Your Heart"></div>
+<div class="actions"><button id="sound" type="button" aria-pressed="true">♫ Tắt nhạc</button><button id="burst" type="button">✦ Pháo hoa</button></div>
+<div class="music-frame" id="musicFrame" aria-label="Trình phát Ngày Xuân Long Phụng Sum Vầy"></div>
 <main>
 <div class="topline">A new chapter begins</div>
 <section class="card" aria-label="Lời chúc mừng năm mới">
@@ -103,30 +103,39 @@ document.getElementById('burst').addEventListener('click',()=>{
  burst(w*(.2+Math.random()*.6),h*(.12+Math.random()*.35),170,1.2);
 });
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}document.getElementById('greeting').innerHTML='Chúc mừng năm mới 2027,<br><span style="color:#d8bd83">'+name.replace(/[&<>"\']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>!';document.getElementById('nameForm').style.display='none';document.querySelector('.sub').textContent='Chúc bạn một năm mới bình an, mạnh khỏe, gặp nhiều may mắn và thành công. Mong mọi dự định đều thuận lợi và những điều tốt đẹp nhất sẽ đến với bạn.';burst(w*.5,h*.3,130);});
-let playing=false;
+let playing=true;
 const soundButton=document.getElementById('sound');
 const musicFrame=document.getElementById('musicFrame');
-const youtubeVideoId='TbLT12eg-lw';
+const youtubeVideoId='jFmK00l2tFI';
+function startMusic(){
+ const iframe=document.createElement('iframe');
+ iframe.title='Ngày Xuân Long Phụng Sum Vầy - Ưng Hoàng Phúc';
+ iframe.src='https://www.youtube.com/embed/'+youtubeVideoId+'?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1';
+ iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
+ iframe.referrerPolicy='strict-origin-when-cross-origin';
+ iframe.allowFullscreen=true;
+ const note=document.createElement('div');
+ note.className='music-note';
+ note.textContent='Nhạc đã được tự mở. Nếu trình duyệt chặn tự phát có tiếng, hãy nhấn Play trong khung video hoặc bật tiếng cho trang web.';
+ musicFrame.replaceChildren(iframe,note);
+ musicFrame.style.display='block';
+ soundButton.textContent='♫ Tắt nhạc';
+ soundButton.setAttribute('aria-pressed','true');
+}
 soundButton.addEventListener('click',()=>{
- if(!playing){
-  const iframe=document.createElement('iframe');
-  iframe.title='Take Me To Your Heart - Michael Learns To Rock';
-  iframe.src='https://www.youtube.com/embed/'+youtubeVideoId+'?autoplay=1&controls=1&playsinline=1&rel=0&modestbranding=1';
-  iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
-  iframe.referrerPolicy='strict-origin-when-cross-origin';
-  iframe.allowFullscreen=true;
-  const note=document.createElement('div');note.className='music-note';note.textContent='Nếu nhạc chưa tự phát, hãy nhấn nút Play trong khung video.';
-  musicFrame.replaceChildren(iframe,note);
-  musicFrame.style.display='block';
-  soundButton.textContent='♫ Tắt nhạc';
-  soundButton.setAttribute('aria-pressed','true');
-  playing=true;
+ if(playing){
+  musicFrame.replaceChildren();
+  musicFrame.style.display='none';
+  soundButton.textContent='♫ Mở nhạc';
+  soundButton.setAttribute('aria-pressed','false');
+  playing=false;
  }else{
-  musicFrame.replaceChildren();musicFrame.style.display='none';
-  soundButton.textContent='♫ Phát Take Me To Your Heart';
-  soundButton.setAttribute('aria-pressed','false');playing=false;
+  startMusic();
+  playing=true;
  }
 });
+// Tự tạo trình phát và yêu cầu YouTube phát nhạc ngay khi trang được tải.
+startMusic();
 })();
 </script>
 </body>
