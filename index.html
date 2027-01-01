@@ -34,13 +34,15 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+.music-frame{display:none;position:fixed;z-index:5;left:20px;bottom:20px;width:min(300px,calc(100vw - 40px));aspect-ratio:16/9;border:1px solid #b99a5b88;border-radius:12px;overflow:hidden;background:#080808;box-shadow:0 12px 40px #0009}.music-frame iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<div class="actions"><button id="sound" type="button" aria-pressed="false">♫ Bật âm thanh</button><button id="burst" type="button">✦ Pháo hoa</button></div>
+<div class="actions"><button id="sound" type="button" aria-pressed="false">♫ Phát Take Me To Your Heart</button><button id="burst" type="button">✦ Pháo hoa</button></div>
+<div class="music-frame" id="musicFrame" aria-label="Trình phát Take Me To Your Heart"></div>
 <main>
 <div class="topline">A new chapter begins</div>
 <section class="card" aria-label="Lời chúc mừng năm mới">
@@ -69,9 +71,31 @@ function tick(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);f
 tick();setTimeout(()=>burst(w*.5,h*.28,110),500);setTimeout(()=>burst(w*.25,h*.35,65),1200);setTimeout(()=>burst(w*.77,h*.3,70),1900);
 document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),110);});
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}document.getElementById('greeting').innerHTML='Chúc mừng năm mới 2027,<br><span style="color:#d8bd83">'+name.replace(/[&<>"\']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>!';document.getElementById('nameForm').style.display='none';document.querySelector('.sub').textContent='Chúc bạn một năm mới bình an, mạnh khỏe, gặp nhiều may mắn và thành công. Mong mọi dự định đều thuận lợi và những điều tốt đẹp nhất sẽ đến với bạn.';burst(w*.5,h*.3,130);});
-let audio=null,playing=false,osc=[],timer=null;
-function startSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const master=audio.createGain();master.gain.value=.035;master.connect(audio.destination);const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23];let i=0;timer=setInterval(()=>{if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.7,audio.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.65);o.connect(g);g.connect(master);o.start();o.stop(audio.currentTime+.7);},520)}
-document.getElementById('sound').addEventListener('click',async e=>{const b=e.currentTarget;if(!playing){startSound();if(audio&&audio.state==='suspended')await audio.resume();playing=!!audio;b.textContent=playing?'♫ Tắt âm thanh':'♫ Không hỗ trợ âm thanh';}else{clearInterval(timer);audio.close();audio=null;playing=false;b.textContent='♫ Bật âm thanh';}b.setAttribute('aria-pressed',String(playing));});
+let playing=false;
+const soundButton=document.getElementById('sound');
+const musicFrame=document.getElementById('musicFrame');
+const youtubeVideoId='TbLT12eg-lw';
+soundButton.addEventListener('click',()=>{
+  if(!playing){
+    const iframe=document.createElement('iframe');
+    iframe.title='Take Me To Your Heart - Michael Learns To Rock';
+    iframe.src='https://www.youtube-nocookie.com/embed/'+youtubeVideoId+'?autoplay=1&controls=1&loop=1&playlist='+youtubeVideoId+'&playsinline=1&rel=0';
+    iframe.allow='autoplay; encrypted-media; picture-in-picture';
+    iframe.referrerPolicy='strict-origin-when-cross-origin';
+    iframe.allowFullscreen=true;
+    musicFrame.replaceChildren(iframe);
+    musicFrame.style.display='block';
+    soundButton.textContent='♫ Tắt nhạc';
+    soundButton.setAttribute('aria-pressed','true');
+    playing=true;
+  }else{
+    musicFrame.replaceChildren();
+    musicFrame.style.display='none';
+    soundButton.textContent='♫ Phát Take Me To Your Heart';
+    soundButton.setAttribute('aria-pressed','false');
+    playing=false;
+  }
+});
 })();
 </script>
 </body>
