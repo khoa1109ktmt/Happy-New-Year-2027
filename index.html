@@ -34,15 +34,14 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
-.music-frame{display:none!important;position:fixed!important;left:-10000px!important;top:-10000px!important;width:2px!important;height:2px!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;border:0!important;background:transparent!important;box-shadow:none!important}.music-frame iframe{position:absolute!important;left:-10000px!important;top:-10000px!important;width:2px!important;height:2px!important;border:0!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<div class="actions"><button id="sound" type="button" aria-pressed="true">♫ Tắt nhạc</button><button id="burst" type="button">✦ Pháo hoa</button></div>
-<div class="music-frame" id="musicFrame" aria-label="Trình phát Ngày Xuân Long Phụng Sum Vầy"></div>
+<div class="actions"><button id="sound" type="button" aria-label="Mở bài nhạc trên YouTube">♫ Nghe nhạc</button><button id="burst" type="button">✦ Pháo hoa</button></div>
 <main>
 <div class="topline">A new chapter begins</div>
 <section class="card" aria-label="Lời chúc mừng năm mới">
@@ -72,36 +71,9 @@ function tick(now=0){raf=0;if(!visible)return;if(now-lastFrame<33){raf=requestAn
 raf=requestAnimationFrame(tick);setTimeout(()=>burst(w*.5,h*.28,70),500);setTimeout(()=>burst(w*.25,h*.35,45),1200);setTimeout(()=>burst(w*.77,h*.3,45),1900);
 document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),70);});
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}const target=new URL('./greeting.html',window.location.href);target.searchParams.set('name',name);window.location.assign(target.href);});
-let playing=true;
 const soundButton=document.getElementById('sound');
-const musicFrame=document.getElementById('musicFrame');
-const youtubeVideoId='jFmK00l2tFI';
-function startMusic(){
- const iframe=document.createElement('iframe');
- iframe.title='Ngày Xuân Long Phụng Sum Vầy - Ưng Hoàng Phúc';
- iframe.src='https://www.youtube.com/embed/'+youtubeVideoId+'?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1';
- iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
- iframe.referrerPolicy='strict-origin-when-cross-origin';
- iframe.allowFullscreen=true;
- musicFrame.replaceChildren(iframe);
- musicFrame.style.display='block';
- soundButton.textContent='♫ Tắt nhạc';
- soundButton.setAttribute('aria-pressed','true');
-}
-soundButton.addEventListener('click',()=>{
- if(playing){
-  musicFrame.replaceChildren();
-  musicFrame.style.display='none';
-  soundButton.textContent='♫ Mở nhạc';
-  soundButton.setAttribute('aria-pressed','false');
-  playing=false;
- }else{
-  startMusic();
-  playing=true;
- }
-});
-// Tự tạo trình phát và yêu cầu YouTube phát nhạc ngay khi trang được tải.
-startMusic();
+soundButton.addEventListener('click',()=>window.open('https://www.youtube.com/watch?v=jFmK00l2tFI','_blank','noopener'));
+
 })();
 </script>
 </body>
