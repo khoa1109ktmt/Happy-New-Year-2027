@@ -101,8 +101,6 @@ button:hover{border-color:var(--gold);background:#292317}
 @keyframes lanternSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .tet-couplet{position:absolute;top:35%;height:clamp(190px,30vh,270px);width:34px;border:1px solid #b99a5b99;border-radius:3px;background:linear-gradient(90deg,#090909,#21190f 48%,#090909);box-shadow:0 4px 18px #0008,inset 0 0 0 3px #b99a5b22;display:flex;align-items:center;justify-content:center;padding:10px 4px}
 .tet-couplet span{writing-mode:vertical-rl;text-orientation:mixed;color:#e2c98e;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;text-shadow:0 0 8px #d8bd8344}
-.peach-branch{position:absolute;bottom:20px;width:100%;height:auto;max-height:190px;overflow:visible;filter:drop-shadow(0 2px 8px #0009)}
-.tet-side-right .peach-branch{transform:scaleX(-1)}
 @media(max-width:680px){.tet-side{display:none}}
 
 
@@ -113,7 +111,6 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-couplet:before{top:7px}.tet-couplet:after{bottom:7px}
 .tet-couplet span{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%;height:100%;min-width:0;font-size:12px;letter-spacing:0;line-height:1;color:#f0d99e;text-align:center;text-shadow:0 1px 5px #000}
 .tet-couplet span i{font-style:normal;display:block;width:100%;white-space:nowrap;font-size:12px;letter-spacing:0;line-height:1}
-.peach-branch{width:clamp(125px,12vw,175px);max-height:225px;bottom:10px}
 
 </style>
 </head>
@@ -134,16 +131,6 @@ button:hover{border-color:var(--gold);background:#292317}
     <path d="M70 124V155M61 128L70 139L79 128" stroke="#d8bd83" stroke-width="2" fill="none"/>
   </svg>
   <div class="tet-couplet"><span><i>TÂN</i><i>NIÊN</i><i>VẠN</i><i>PHÚC</i></span></div>
-  <svg class="peach-branch" viewBox="0 0 150 180">
-    <path d="M8 170Q43 126 55 91T130 12M55 91Q29 78 17 48M78 57Q105 63 124 83M99 34Q88 18 91 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
-    <g fill="#e8a9b4" stroke="#f7d9d6" stroke-width="1.1">
-      <circle cx="17" cy="48" r="7"/><circle cx="27" cy="57" r="7"/><circle cx="14" cy="62" r="6"/>
-      <circle cx="124" cy="83" r="7"/><circle cx="133" cy="73" r="6"/><circle cx="114" cy="72" r="6"/>
-      <circle cx="91" cy="5" r="6"/><circle cx="102" cy="14" r="6"/><circle cx="84" cy="17" r="6"/>
-      <circle cx="67" cy="77" r="6"/><circle cx="77" cy="83" r="6"/>
-    </g>
-    <g fill="#9f4935"><circle cx="22" cy="53" r="2"/><circle cx="124" cy="77" r="2"/><circle cx="93" cy="12" r="2"/></g>
-  </svg>
 </div>
 <div class="tet-side tet-side-right" aria-hidden="true">
   <svg class="side-lantern" viewBox="0 0 140 160">
@@ -157,16 +144,6 @@ button:hover{border-color:var(--gold);background:#292317}
     <path d="M70 124V155M61 128L70 139L79 128" stroke="#d8bd83" stroke-width="2" fill="none"/>
   </svg>
   <div class="tet-couplet"><span><i>XUÂN</i><i>ĐẾN</i><i>AN</i><i>KHANG</i></span></div>
-  <svg class="peach-branch" viewBox="0 0 150 180">
-    <path d="M142 170Q107 126 95 91T20 12M95 91Q121 78 133 48M72 57Q45 63 26 83M51 34Q62 18 59 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
-    <g fill="#e8a9b4" stroke="#f7d9d6" stroke-width="1.1">
-      <circle cx="133" cy="48" r="7"/><circle cx="123" cy="57" r="7"/><circle cx="136" cy="62" r="6"/>
-      <circle cx="26" cy="83" r="7"/><circle cx="17" cy="73" r="6"/><circle cx="36" cy="72" r="6"/>
-      <circle cx="59" cy="5" r="6"/><circle cx="48" cy="14" r="6"/><circle cx="66" cy="17" r="6"/>
-      <circle cx="83" cy="77" r="6"/><circle cx="73" cy="83" r="6"/>
-    </g>
-    <g fill="#9f4935"><circle cx="128" cy="53" r="2"/><circle cx="26" cy="77" r="2"/><circle cx="57" cy="12" r="2"/></g>
-  </svg>
 </div>
 
 <main>
