@@ -108,9 +108,11 @@ button:hover{border-color:var(--gold);background:#292317}
 
 /* Fuller rounded lanterns and lush peach/apricot blossom branches */
 .side-lantern{width:clamp(72px,8vw,104px);margin-top:30px}
-.tet-couplet{height:clamp(210px,32vh,290px);width:54px;padding:12px 5px;overflow:hidden}
-.tet-couplet span{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%;height:100%;min-width:0;font-size:11px;letter-spacing:0;line-height:1;color:#e2c98e;text-align:center}
-.tet-couplet span i{font-style:normal;display:block;width:100%;white-space:nowrap;font-size:11px;letter-spacing:0;line-height:1}
+.tet-couplet{height:clamp(220px,34vh,300px);width:66px;padding:15px 7px;overflow:hidden;border:2px solid #c6a45f;border-radius:2px;background:linear-gradient(110deg,#100b08 0%,#3a1b12 48%,#120b08 100%);box-shadow:0 5px 20px #000b,inset 0 0 0 3px #120d09,inset 0 0 0 4px #9c783e,inset 0 0 18px #000}
+.tet-couplet:before,.tet-couplet:after{content:"✦";position:absolute;left:0;right:0;text-align:center;color:#d8bd83;font-size:9px;line-height:1}
+.tet-couplet:before{top:7px}.tet-couplet:after{bottom:7px}
+.tet-couplet span{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%;height:100%;min-width:0;font-size:12px;letter-spacing:0;line-height:1;color:#f0d99e;text-align:center;text-shadow:0 1px 5px #000}
+.tet-couplet span i{font-style:normal;display:block;width:100%;white-space:nowrap;font-size:12px;letter-spacing:0;line-height:1}
 .peach-branch{width:clamp(125px,12vw,175px);max-height:225px;bottom:10px}
 
 </style>
@@ -121,14 +123,15 @@ button:hover{border-color:var(--gold);background:#292317}
 
 <!-- Traditional Lunar New Year side decorations -->
 <div class="tet-side tet-side-left" aria-hidden="true">
-  <svg class="side-lantern" viewBox="0 0 100 150">
-    <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
-    <path d="M50 17C35 17 25 27 25 43V73C25 91 36 101 50 101S75 91 75 73V43C75 27 65 17 50 17Z" fill="#17120c" stroke="#d8bd83" stroke-width="2.5"/>
-    <path d="M30 38Q30 24 50 23Q70 24 70 38V75Q70 93 50 94Q30 93 30 75Z" fill="#3b1c12" stroke="#9b713b"/>
-    <path d="M50 25V95M30 43H70M28 73H72" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
-    <path d="M39 101H61L57 111H43Z" fill="#d8bd83"/>
-    <path d="M50 111V142M43 115L50 124L57 115" stroke="#d8bd83" stroke-width="2" fill="none"/>
-    <path d="M39 49Q50 35 61 49Q50 63 39 49Z" fill="#e6cd91" opacity=".9"/>
+  <svg class="side-lantern" viewBox="0 0 140 160">
+    <path d="M70 0V19" stroke="#b99a5b" stroke-width="2"/>
+    <path d="M58 18H82L88 27H52Z" fill="#b98a45" stroke="#e1c27e" stroke-width="1.5"/>
+    <circle cx="70" cy="72" r="43" fill="#21140d" stroke="#d8bd83" stroke-width="3"/>
+    <circle cx="70" cy="72" r="37" fill="#4a2114" stroke="#9b713b" stroke-width="1.5"/>
+    <path d="M70 35V109M34 72H106M44 46L96 98M96 46L44 98" stroke="#d8bd83" stroke-width="1.4" opacity=".65"/>
+    <path d="M70 45Q91 72 70 99Q49 72 70 45Z" fill="#e6cd91" opacity=".9"/>
+    <path d="M52 114H88L82 124H58Z" fill="#d8bd83"/>
+    <path d="M70 124V155M61 128L70 139L79 128" stroke="#d8bd83" stroke-width="2" fill="none"/>
   </svg>
   <div class="tet-couplet"><span><i>TÂN</i><i>NIÊN</i><i>VẠN</i><i>PHÚC</i></span></div>
   <svg class="peach-branch" viewBox="0 0 150 180">
@@ -143,14 +146,15 @@ button:hover{border-color:var(--gold);background:#292317}
   </svg>
 </div>
 <div class="tet-side tet-side-right" aria-hidden="true">
-  <svg class="side-lantern" viewBox="0 0 100 150">
-    <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
-    <path d="M50 17C35 17 25 27 25 43V73C25 91 36 101 50 101S75 91 75 73V43C75 27 65 17 50 17Z" fill="#17120c" stroke="#d8bd83" stroke-width="2.5"/>
-    <path d="M30 38Q30 24 50 23Q70 24 70 38V75Q70 93 50 94Q30 93 30 75Z" fill="#3b1c12" stroke="#9b713b"/>
-    <path d="M50 25V95M30 43H70M28 73H72" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
-    <path d="M39 101H61L57 111H43Z" fill="#d8bd83"/>
-    <path d="M50 111V142M43 115L50 124L57 115" stroke="#d8bd83" stroke-width="2" fill="none"/>
-    <path d="M50 36Q65 51 50 68Q35 51 50 36Z" fill="#e6cd91" opacity=".9"/>
+  <svg class="side-lantern" viewBox="0 0 140 160">
+    <path d="M70 0V19" stroke="#b99a5b" stroke-width="2"/>
+    <path d="M58 18H82L88 27H52Z" fill="#b98a45" stroke="#e1c27e" stroke-width="1.5"/>
+    <circle cx="70" cy="72" r="43" fill="#21140d" stroke="#d8bd83" stroke-width="3"/>
+    <circle cx="70" cy="72" r="37" fill="#4a2114" stroke="#9b713b" stroke-width="1.5"/>
+    <path d="M70 35V109M34 72H106M44 46L96 98M96 46L44 98" stroke="#d8bd83" stroke-width="1.4" opacity=".65"/>
+    <path d="M70 45Q97 72 70 99Q43 72 70 45Z" fill="#e6cd91" opacity=".9"/>
+    <path d="M52 114H88L82 124H58Z" fill="#d8bd83"/>
+    <path d="M70 124V155M61 128L70 139L79 128" stroke="#d8bd83" stroke-width="2" fill="none"/>
   </svg>
   <div class="tet-couplet"><span><i>XUÂN</i><i>ĐẾN</i><i>AN</i><i>KHANG</i></span></div>
   <svg class="peach-branch" viewBox="0 0 150 180">
