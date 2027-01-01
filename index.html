@@ -91,11 +91,72 @@ button:hover{border-color:var(--gold);background:#292317}
  .tet-unit strong{font-size:25px}
  .tet-unit span{font-size:8px;letter-spacing:.07em}
 }
+
+/* Black and champagne-gold Lunar New Year side ornaments */
+.tet-side{position:fixed;top:0;bottom:0;width:clamp(66px,8vw,112px);z-index:1;pointer-events:none;display:flex;align-items:center;flex-direction:column;opacity:.92}
+.tet-side-left{left:clamp(5px,1.5vw,22px)}
+.tet-side-right{right:clamp(5px,1.5vw,22px)}
+.side-lantern{width:clamp(54px,6vw,78px);height:auto;margin-top:38px;filter:drop-shadow(0 5px 12px #0009);transform-origin:50% 8%;animation:lanternSway 5.5s ease-in-out infinite}
+.tet-side-right .side-lantern{animation-delay:-2.7s}
+@keyframes lanternSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tet-couplet{position:absolute;top:35%;height:clamp(190px,30vh,270px);width:34px;border:1px solid #b99a5b99;border-radius:3px;background:linear-gradient(90deg,#090909,#21190f 48%,#090909);box-shadow:0 4px 18px #0008,inset 0 0 0 3px #b99a5b22;display:flex;align-items:center;justify-content:center;padding:10px 4px}
+.tet-couplet span{writing-mode:vertical-rl;text-orientation:mixed;color:#e2c98e;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;text-shadow:0 0 8px #d8bd8344}
+.peach-branch{position:absolute;bottom:20px;width:100%;height:auto;max-height:190px;overflow:visible;filter:drop-shadow(0 2px 8px #0009)}
+.tet-side-right .peach-branch{transform:scaleX(-1)}
+@media(max-width:680px){.tet-side{display:none}}
+
 </style>
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
 <div class="actions"><button id="burst" type="button">✦ Pháo hoa</button></div>
+
+<!-- Traditional Lunar New Year side decorations -->
+<div class="tet-side tet-side-left" aria-hidden="true">
+  <svg class="side-lantern" viewBox="0 0 100 150">
+    <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
+    <path d="M35 18H65L70 31V84L61 98H39L30 84V31Z" fill="#17120c" stroke="#d8bd83" stroke-width="2"/>
+    <path d="M35 27Q50 18 65 27V82Q50 94 35 82Z" fill="#3b1c12" stroke="#9b713b"/>
+    <path d="M50 27V87M35 54H65" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
+    <path d="M40 98H60L56 108H44Z" fill="#d8bd83"/>
+    <path d="M50 108V139M44 112L50 120L56 112" stroke="#d8bd83" stroke-width="2" fill="none"/>
+    <path d="M41 48Q50 38 59 48Q50 58 41 48Z" fill="#e6cd91" opacity=".9"/>
+  </svg>
+  <div class="tet-couplet"><span>TÂN NIÊN VẠN PHÚC</span></div>
+  <svg class="peach-branch" viewBox="0 0 150 180">
+    <path d="M8 170Q43 126 55 91T130 12M55 91Q29 78 17 48M78 57Q105 63 124 83M99 34Q88 18 91 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#d8bd83" stroke="#f1e6ca" stroke-width="1.2">
+      <circle cx="17" cy="48" r="6"/><circle cx="27" cy="57" r="6"/><circle cx="14" cy="62" r="5"/>
+      <circle cx="124" cy="83" r="6"/><circle cx="133" cy="73" r="5"/><circle cx="114" cy="72" r="5"/>
+      <circle cx="91" cy="5" r="5"/><circle cx="102" cy="14" r="5"/><circle cx="84" cy="17" r="5"/>
+      <circle cx="67" cy="77" r="5"/><circle cx="77" cy="83" r="5"/>
+    </g>
+    <g fill="#9f4935"><circle cx="22" cy="53" r="2"/><circle cx="124" cy="77" r="2"/><circle cx="93" cy="12" r="2"/></g>
+  </svg>
+</div>
+<div class="tet-side tet-side-right" aria-hidden="true">
+  <svg class="side-lantern" viewBox="0 0 100 150">
+    <path d="M50 0V18" stroke="#b99a5b" stroke-width="1.5"/>
+    <path d="M35 18H65L70 31V84L61 98H39L30 84V31Z" fill="#17120c" stroke="#d8bd83" stroke-width="2"/>
+    <path d="M35 27Q50 18 65 27V82Q50 94 35 82Z" fill="#3b1c12" stroke="#9b713b"/>
+    <path d="M50 27V87M35 54H65" stroke="#d8bd83" stroke-width="1" opacity=".65"/>
+    <path d="M40 98H60L56 108H44Z" fill="#d8bd83"/>
+    <path d="M50 108V139M44 112L50 120L56 112" stroke="#d8bd83" stroke-width="2" fill="none"/>
+    <path d="M50 39L60 54L50 69L40 54Z" fill="#e6cd91" opacity=".9"/>
+  </svg>
+  <div class="tet-couplet"><span>XUÂN ĐẾN AN KHANG</span></div>
+  <svg class="peach-branch" viewBox="0 0 150 180">
+    <path d="M142 170Q107 126 95 91T20 12M95 91Q121 78 133 48M72 57Q45 63 26 83M51 34Q62 18 59 5" fill="none" stroke="#b98a45" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#d8bd83" stroke="#f1e6ca" stroke-width="1.2">
+      <circle cx="133" cy="48" r="6"/><circle cx="123" cy="57" r="6"/><circle cx="136" cy="62" r="5"/>
+      <circle cx="26" cy="83" r="6"/><circle cx="17" cy="73" r="5"/><circle cx="36" cy="72" r="5"/>
+      <circle cx="59" cy="5" r="5"/><circle cx="48" cy="14" r="5"/><circle cx="66" cy="17" r="5"/>
+      <circle cx="83" cy="77" r="5"/><circle cx="73" cy="83" r="5"/>
+    </g>
+    <g fill="#9f4935"><circle cx="128" cy="53" r="2"/><circle cx="26" cy="77" r="2"/><circle cx="57" cy="12" r="2"/></g>
+  </svg>
+</div>
+
 <main>
 <div class="topline">A new chapter begins</div>
 <section class="card" aria-label="Lời chúc mừng năm mới">
