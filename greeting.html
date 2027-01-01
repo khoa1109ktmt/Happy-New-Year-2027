@@ -44,6 +44,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
 .sign{text-align:right;margin:34px auto 0;max-width:570px;color:#8b765c;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}.sign.show{opacity:1}
 .sign strong{display:block;font:500 30px 'Cormorant Garamond',serif;color:#9b7540;letter-spacing:.04em;text-transform:none;margin-top:5px}
 .footer{text-align:center;color:#e3d2b3;font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 0}
+.privacy-note{text-align:center;max-width:620px;margin:12px auto 0;padding:0 18px;color:#d8c5a4;font-size:10px;line-height:1.7;letter-spacing:.035em;opacity:.9}
 .controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
 button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{background:#4a3826}
@@ -76,6 +77,7 @@ button:hover{background:#4a3826}
 
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
+<p class="privacy-note" id="saveStatus" aria-live="polite">Tên người nhận và toàn bộ 4 đoạn lời chúc sẽ được lưu vào nhật ký năm mới.</p>
 <div class="memory-visits" aria-label="Tổng lượt ghé thăm website">
   <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt ghé thăm" icon="eye" color="#e2c99b" bg="transparent" noLink="true" style="min-height:30px" startNumber="1025"></div>
 </div>
@@ -150,6 +152,27 @@ function nextWish(){
 }
 const selectedWish=nextWish();
 lines.forEach((node,index)=>node.textContent=selectedWish[index]);
+// Save the exact four paragraphs shown on this Memory page.
+(async()=>{
+  const status=document.getElementById('saveStatus');
+  try{
+    const response=await fetch('https://kqvctscgiszsydcvyjrz.supabase.co/rest/v1/hny2027_greeting_logs',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'apikey':'sb_publishable_3fZsLUvcqQBQtvxvuhjVlg_VQZlJuz7',
+        'Authorization':'Bearer sb_publishable_3fZsLUvcqQBQtvxvuhjVlg_VQZlJuz7',
+        'Prefer':'return=minimal'
+      },
+      body:JSON.stringify({recipient_name:raw,wish_segments:selectedWish})
+    });
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    status.textContent='Đã lưu nhật ký lời chúc cho lần ghé thăm này.';
+  }catch(error){
+    console.error('Không thể lưu nhật ký lời chúc:',error);
+    status.textContent='Chưa lưu được nhật ký. Vui lòng thử tải lại trang sau ít phút.';
+  }
+})();
 function typeText(node,text,speed,onDone){let i=0;node.textContent='';function step(){if(i<text.length){node.textContent+=text.charAt(i++);setTimeout(step,speed)}else if(onDone)onDone()}step()}function typeLines(index){if(index>=lines.length){cursor.style.display='none';document.getElementById('signature').classList.add('show');return}const node=lines[index],text=node.textContent;node.classList.add('show');typeText(node,text,32,()=>setTimeout(()=>typeLines(index+1),350))}setTimeout(()=>typeText(nameNode,raw,105,()=>{cursor.style.display='inline-block';setTimeout(()=>typeLines(0),500)}),750);
 const c=document.getElementById('sparkles'),x=c.getContext('2d');let dots=[],last=0,raf=0,visible=!document.hidden;function resize(){const d=Math.min(devicePixelRatio||1,1.1);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();function seedDust(){dots=[];const amount=Math.min(240,Math.max(160,Math.round(innerWidth*innerHeight/4200)));for(let n=0;n<amount;n++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.1+Math.random()*2.0,phase:Math.random()*6.28,speed:.15+Math.random()*.27,drift:(Math.random()-.5)*1.5,alpha:.68+Math.random()*.32,twinkle:.045+Math.random()*.075});}document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&!raf){last=0;raf=requestAnimationFrame(draw)}});function draw(now=0){raf=0;if(!visible)return;if(now-last<24){raf=requestAnimationFrame(draw);return}last=now;x.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.phase+=p.twinkle;p.y-=p.speed;p.x+=Math.sin(p.phase)*1.05+p.drift;if(p.y<-10){p.y=innerHeight+10;p.x=Math.random()*innerWidth}x.globalAlpha=p.alpha*(.58+.42*Math.sin(p.phase));x.fillStyle='#fff0d1';x.shadowColor='rgba(255,224,174,.98)';x.shadowBlur=p.r*4.2;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}x.shadowBlur=0;x.globalAlpha=1;raf=requestAnimationFrame(draw)}seedDust();addEventListener('resize',seedDust);raf=requestAnimationFrame(draw);
 })();
