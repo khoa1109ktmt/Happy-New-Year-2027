@@ -50,6 +50,8 @@ button:hover{background:#4a3826}
 
 @media(max-width:560px){.wrap{padding:62px 13px 125px}.memory{padding:43px 26px 48px}.memory:before{inset:8px}.letter{font-size:18px}.stamp{width:60px;height:60px;right:23px;bottom:80px}.controls{top:12px;right:12px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.memory-visits{position:relative;z-index:5;display:flex;justify-content:center;margin:-12px auto 24px;color:#e2c99b;font:11px 'Be Vietnam Pro',sans-serif;letter-spacing:.08em}
+.memory-visits .counterapi{min-height:30px}
 </style>
 </head>
 <body>
@@ -74,6 +76,9 @@ button:hover{background:#4a3826}
 
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
+<div class="memory-visits" aria-label="Tổng lượt ghé thăm website">
+  <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt ghé thăm" icon="eye" color="#e2c99b" bg="transparent" noLink="true" style="min-height:30px"></div>
+</div>
 <script>
 (()=>{const params=new URLSearchParams(window.location.search);const raw=(params.get('name')||'Người bạn thân mến').trim().slice(0,40);const nameNode=document.getElementById('typedName');const cursor=document.getElementById('cursor');const lines=['line1','line2','line3','line4'].map(id=>document.getElementById(id));
 const wishPool=[
@@ -149,4 +154,5 @@ function typeText(node,text,speed,onDone){let i=0;node.textContent='';function s
 const c=document.getElementById('sparkles'),x=c.getContext('2d');let dots=[],last=0,raf=0,visible=!document.hidden;function resize(){const d=Math.min(devicePixelRatio||1,1.1);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();function seedDust(){dots=[];const amount=Math.min(240,Math.max(160,Math.round(innerWidth*innerHeight/4200)));for(let n=0;n<amount;n++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.1+Math.random()*2.0,phase:Math.random()*6.28,speed:.15+Math.random()*.27,drift:(Math.random()-.5)*1.5,alpha:.68+Math.random()*.32,twinkle:.045+Math.random()*.075});}document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&!raf){last=0;raf=requestAnimationFrame(draw)}});function draw(now=0){raf=0;if(!visible)return;if(now-last<24){raf=requestAnimationFrame(draw);return}last=now;x.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.phase+=p.twinkle;p.y-=p.speed;p.x+=Math.sin(p.phase)*1.05+p.drift;if(p.y<-10){p.y=innerHeight+10;p.x=Math.random()*innerWidth}x.globalAlpha=p.alpha*(.58+.42*Math.sin(p.phase));x.fillStyle='#fff0d1';x.shadowColor='rgba(255,224,174,.98)';x.shadowBlur=p.r*4.2;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}x.shadowBlur=0;x.globalAlpha=1;raf=requestAnimationFrame(draw)}seedDust();addEventListener('resize',seedDust);raf=requestAnimationFrame(draw);
 })();
 </script>
+<script src="https://counterapi.com/c.js?ns=khoa1109ktmt.github.io" async></script>
 </body></html>
