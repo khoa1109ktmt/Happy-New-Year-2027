@@ -124,7 +124,13 @@ function updateTetCountdown(){let remain=Math.max(0,tetTarget-Date.now());const 
 updateTetCountdown();const tetTimer=setInterval(updateTetCountdown,1000);
 
 const soundButton=document.getElementById('sound');
-soundButton.addEventListener('click',()=>window.open('https://www.youtube.com/watch?v=jFmK00l2tFI','_blank','noopener'));
+const musicPlayer=document.getElementById('musicPlayer');
+const musicUrl='https://www.youtube-nocookie.com/embed/jFmK00l2tFI?autoplay=1&playsinline=1&controls=0&loop=1&playlist=jFmK00l2tFI';
+let musicOn=false;
+function startMusic(){musicPlayer.src=musicUrl;musicOn=true;soundButton.textContent='♫ Tắt nhạc';}
+function stopMusic(){musicPlayer.src='about:blank';musicOn=false;soundButton.textContent='♫ Bật nhạc';}
+startMusic();
+soundButton.addEventListener('click',()=>musicOn?stopMusic():startMusic());
 
 })();
 </script>
