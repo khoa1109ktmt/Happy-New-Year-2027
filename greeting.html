@@ -33,14 +33,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 .controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
 button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{background:#4a3826}
-.music-frame{position:fixed!important;left:-10000px!important;top:-10000px!important;width:2px!important;height:2px!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;border:0!important;background:transparent!important;box-shadow:none!important}.music-frame iframe{position:absolute!important;left:-10000px!important;top:-10000px!important;width:2px!important;height:2px!important;border:0!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+
 @media(max-width:560px){.wrap{padding:62px 13px 125px}.memory{padding:43px 26px 48px}.memory:before{inset:8px}.letter{font-size:18px}.stamp{width:60px;height:60px;right:23px;bottom:80px}.controls{top:12px;right:12px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="sparkles"></canvas>
-<div class="controls"><button id="musicToggle">♫ Tắt nhạc</button><button onclick="location.href='index.html'">↶ Nhập tên khác</button></div>
+<div class="controls"><button id="musicToggle">♫ Nghe nhạc</button><button onclick="location.href='index.html'">↶ Nhập tên khác</button></div>
 <div class="wrap"><article class="memory">
 <p class="kicker">A little memory to keep · 01.01.2027</p>
 <h1 class="year">2027</h1><div class="rule"><span>✦</span></div>
@@ -56,10 +56,9 @@ button:hover{background:#4a3826}
 <div class="stamp">HAPPY<br>NEW YEAR<br>✦ 2027 ✦</div>
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
-<div class="music-frame" id="musicFrame"><iframe title="Nhạc nền Ngày Xuân Long Phụng Sum Vầy" src="https://www.youtube.com/embed/jFmK00l2tFI?autoplay=1&mute=0&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script>
 (()=>{const params=new URLSearchParams(window.location.search);const raw=(params.get('name')||'Người bạn thân mến').trim().slice(0,40);const nameNode=document.getElementById('typedName');const cursor=document.getElementById('cursor');const lines=['line1','line2','line3','line4'].map(id=>document.getElementById(id));function typeText(node,text,speed,onDone){let i=0;node.textContent='';function step(){if(i<text.length){node.textContent+=text.charAt(i++);setTimeout(step,speed)}else if(onDone)onDone()}step()}function typeLines(index){if(index>=lines.length){cursor.style.display='none';document.getElementById('signature').classList.add('show');return}const node=lines[index],text=node.textContent;node.classList.add('show');typeText(node,text,32,()=>setTimeout(()=>typeLines(index+1),350))}setTimeout(()=>typeText(nameNode,raw,105,()=>{cursor.style.display='inline-block';setTimeout(()=>typeLines(0),500)}),750);
-const music=document.getElementById('musicFrame'),toggle=document.getElementById('musicToggle');let on=true;toggle.addEventListener('click',()=>{if(on){music.style.display='none';toggle.textContent='♫ Mở nhạc';on=false}else{music.style.display='block';toggle.textContent='♫ Tắt nhạc';on=true}});
+const toggle=document.getElementById('musicToggle');toggle.addEventListener('click',()=>window.open('https://www.youtube.com/watch?v=jFmK00l2tFI','_blank','noopener'));
 const c=document.getElementById('sparkles'),x=c.getContext('2d');let dots=[],last=0,raf=0,visible=!document.hidden;function resize(){const d=Math.min(devicePixelRatio||1,1.1);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();for(let n=0;n<34;n++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.3,a:Math.random()*6.28,s:.006+Math.random()*.01});document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&!raf){last=0;raf=requestAnimationFrame(draw)}});function draw(now=0){raf=0;if(!visible)return;if(now-last<33){raf=requestAnimationFrame(draw);return}last=now;x.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.a+=p.s;x.globalAlpha=.18+.48*(.5+.5*Math.sin(p.a));x.fillStyle='#f4d99c';x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}raf=requestAnimationFrame(draw)}raf=requestAnimationFrame(draw);
 })();
 </script>
