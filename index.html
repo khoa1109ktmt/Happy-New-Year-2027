@@ -11,7 +11,8 @@
 :root{--gold:#d8bd83;--pale:#f1e6ca;--muted:#b7aa8e;--bg:#080909}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#242018 0%,#10100e 38%,#070808 78%);color:#f5eddd;font-family:'Be Vietnam Pro',sans-serif;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");z-index:1}
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}\n.music-frame{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:.01;pointer-events:none}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.music-frame{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:.01;pointer-events:none}
 main{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:76px 22px 50px;text-align:center}
 .topline{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;color:#b9a77e;font-size:10px;letter-spacing:.34em;text-transform:uppercase}
 .topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -59,7 +60,8 @@ button:hover{border-color:var(--gold);background:#292317}
 </style>
 </head>
 <body>
-<canvas id="fireworks" aria-hidden="true"></canvas>\n<iframe id="musicPlayer" class="music-frame" title="Nhạc nền năm mới" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<iframe id="musicPlayer" class="music-frame" title="Nhạc nền năm mới" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <div class="actions"><button id="sound" type="button" aria-label="Bật hoặc tắt nhạc">♫ Bật nhạc</button><button id="burst" type="button">✦ Pháo hoa</button></div>
 <main>
 <div class="topline">A new chapter begins</div>
