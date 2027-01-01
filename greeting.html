@@ -110,7 +110,7 @@ button:hover{background:#4a3826}
 
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
-<p class="privacy-note" id="saveStatus" aria-live="polite">Tên người nhận và toàn bộ 4 đoạn lời chúc sẽ được lưu vào nhật ký năm mới.</p>
+<p class="privacy-note" id="saveStatus" aria-live="polite">Tên người nhận, mã lời chúc và thời gian sẽ được lưu; nội dung 4 đoạn không được gửi lên máy chủ.</p>
 <div class="memory-visits" aria-label="Tổng lượt ghé thăm website">
   <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt ghé thăm" icon="eye" color="#e2c99b" bg="transparent" noLink="true" style="min-height:30px" startNumber="1025"></div>
 </div>
@@ -168,6 +168,7 @@ const wishPool=[
 ["Mong bạn khép lại năm cũ với sự biết ơn, không phải bằng cách phủ nhận những điều chưa trọn vẹn.","Mỗi trải nghiệm đều đã góp phần đưa bạn đến phiên bản hiện tại, dù có chuyện từng rất khó khăn.","Chúc bạn bước sang năm mới với lòng nhẹ nhõm, trí óc sáng rõ và nhiều điều để mong chờ.","Câu chuyện phía trước vẫn còn rất nhiều trang đẹp đang đợi bạn viết tiếp."]
 ];
 const wishDeckKey='hny2027-memory-wish-deck-v2';
+let selectedWishCode=1;
 function nextWish(){
   try{
     let deck=JSON.parse(localStorage.getItem(wishDeckKey)||'null');
@@ -178,14 +179,17 @@ function nextWish(){
     }
     const chosen=deck.shift();
     localStorage.setItem(wishDeckKey,JSON.stringify(deck));
+    selectedWishCode=chosen+1;
     return wishPool[chosen];
   }catch(error){
-    return wishPool[Math.floor(Math.random()*wishPool.length)];
+    const chosen=Math.floor(Math.random()*wishPool.length);
+    selectedWishCode=chosen+1;
+    return wishPool[chosen];
   }
 }
 const selectedWish=nextWish();
 lines.forEach((node,index)=>node.textContent=selectedWish[index]);
-// Save the exact four paragraphs shown on this Memory page.
+// Save only the recipient name and stable wish code; the four paragraphs stay in the browser.
 (async()=>{
   const status=document.getElementById('saveStatus');
   try{
@@ -197,10 +201,10 @@ lines.forEach((node,index)=>node.textContent=selectedWish[index]);
         'Authorization':'Bearer sb_publishable_3fZsLUvcqQBQtvxvuhjVlg_VQZlJuz7',
         'Prefer':'return=minimal'
       },
-      body:JSON.stringify({recipient_name:raw,wish_segments:selectedWish})
+      body:JSON.stringify({recipient_name:raw,wish_code:selectedWishCode})
     });
     if(!response.ok) throw new Error('HTTP '+response.status);
-    status.textContent='Đã lưu nhật ký lời chúc cho lần ghé thăm này.';
+    status.textContent='Đã lưu tên người nhận và mã lời chúc vào nhật ký.';
   }catch(error){
     console.error('Không thể lưu nhật ký lời chúc:',error);
     status.textContent='Chưa lưu được nhật ký. Vui lòng thử tải lại trang sau ít phút.';
