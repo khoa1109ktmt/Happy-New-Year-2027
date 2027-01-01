@@ -30,7 +30,7 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 .wishes span{border:1px solid #b99a5b50;border-radius:30px;padding:9px 16px;color:#d7c59f;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .signature{margin-top:44px;color:#a99b7d;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .signature b{display:block;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:24px;letter-spacing:.08em;font-weight:500;margin-top:8px;text-transform:none}
-.actions{position:fixed;z-index:4;left:22px;right:auto;top:20px;display:flex;align-items:center;gap:12px}
+.actions{position:fixed;z-index:4;right:22px;top:20px;display:flex;align-items:center;gap:9px}
 .site-visits{margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;color:#d8bd83;min-height:0}
 .site-visits-label{font-size:9px;letter-spacing:.12em;color:#b9a77e;white-space:nowrap}
 .site-visits .counterapi{min-height:24px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:400!important;white-space:nowrap}.site-visits-label,.site-visits .counterapi *{font-weight:400!important}
@@ -38,7 +38,7 @@ button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b5
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
 
-@media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:14px;bottom:auto;left:12px;right:auto;transform:none;gap:8px}.site-visits{gap:5px;padding:0}.site-visits-label{font-size:7px;letter-spacing:.06em}.site-visits .counterapi{font-size:10px}.actions button{padding:9px 11px;font-size:10px}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
+@media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;left:auto;transform:translateX(50%);gap:6px}.site-visits{gap:5px;padding:0}.site-visits-label{font-size:7px;letter-spacing:.06em}.site-visits .counterapi{font-size:10px}.actions button{padding:9px 11px;font-size:10px}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 
 /* Compact Lunar New Year countdown inside the hero card */
 .tet-countdown{width:min(470px,100%);margin:28px auto 0;padding:17px 16px 15px;border-top:1px solid #b99a5b55;background:linear-gradient(180deg,#b99a5b0b,#17140f44);border-radius:14px}
@@ -59,7 +59,7 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-unit span{display:block;margin-top:5px;color:#b9a77e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:560px){.tet-countdown{margin-top:20px;padding:13px 10px 11px}.tet-clock{gap:5px}.tet-unit{padding:8px 2px 7px}.tet-unit strong{font-size:23px}.tet-unit span{font-size:7px;letter-spacing:.07em}.signature{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.site-visits{margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;color:#d8bd83;border:0;background:transparent;box-shadow:none}
+.site-visits{position:fixed;z-index:4;left:22px;bottom:20px;margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;color:#d8bd83;border:0;background:transparent;box-shadow:none}
 .site-visits-label{font-size:9px;letter-spacing:.22em;color:#a99b7d}
 .site-visits .counterapi{min-height:30px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:400!important}.site-visits-label,.site-visits .counterapi *{font-weight:400!important}
 
@@ -82,6 +82,7 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-unit strong{font-size:clamp(26px,4.8vw,36px)}
 .tet-unit span{font-size:10px;margin-top:6px}
 @media(max-width:560px){
+.site-visits{left:12px;bottom:17px;right:auto;position:fixed;gap:5px}
  .sub{font-size:14px;line-height:1.9;margin-top:18px}
  .wishes{gap:7px;margin-top:28px}
  .wishes span{font-size:10px;padding:9px 13px}
