@@ -102,7 +102,7 @@ document.getElementById('burst').addEventListener('click',()=>{
  for(let i=0;i<5;i++)launch(w*(.12+Math.random()*.76),h*(.12+Math.random()*.42));
  burst(w*(.2+Math.random()*.6),h*(.12+Math.random()*.35),170,1.2);
 });
-document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}document.getElementById('greeting').innerHTML='Chúc mừng năm mới 2027,<br><span style="color:#d8bd83">'+name.replace(/[&<>"\']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>!';document.getElementById('nameForm').style.display='none';document.querySelector('.sub').textContent='Chúc bạn một năm mới bình an, mạnh khỏe, gặp nhiều may mắn và thành công. Mong mọi dự định đều thuận lợi và những điều tốt đẹp nhất sẽ đến với bạn.';burst(w*.5,h*.3,130);});
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}window.location.href='greeting.html?name='+encodeURIComponent(name);});
 let playing=true;
 const soundButton=document.getElementById('sound');
 const musicFrame=document.getElementById('musicFrame');
