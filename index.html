@@ -34,7 +34,7 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
-.music-frame{display:none;position:fixed;z-index:6;left:20px;bottom:20px;width:min(360px,calc(100vw - 40px));border:1px solid #d8bd83;border-radius:14px;overflow:hidden;background:#080808;box-shadow:0 12px 40px #000b}.music-frame iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;display:block}.music-note{padding:8px 12px;color:#ead9b4;font-size:11px;text-align:center;line-height:1.5}
+.music-frame{display:none;position:fixed;z-index:-1;left:-10px;bottom:-10px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;border:0;background:transparent;box-shadow:none}.music-frame iframe{width:1px;height:1px;border:0;display:block}
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -114,10 +114,7 @@ function startMusic(){
  iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
  iframe.referrerPolicy='strict-origin-when-cross-origin';
  iframe.allowFullscreen=true;
- const note=document.createElement('div');
- note.className='music-note';
- note.textContent='Nhạc đã được tự mở. Nếu trình duyệt chặn tự phát có tiếng, hãy nhấn Play trong khung video hoặc bật tiếng cho trang web.';
- musicFrame.replaceChildren(iframe,note);
+ musicFrame.replaceChildren(iframe);
  musicFrame.style.display='block';
  soundButton.textContent='♫ Tắt nhạc';
  soundButton.setAttribute('aria-pressed','true');
