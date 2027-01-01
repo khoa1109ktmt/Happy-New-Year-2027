@@ -32,7 +32,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 .controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
 button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{background:#4a3826}
-.music-frame{position:fixed;z-index:4;left:16px;bottom:16px;width:min(320px,calc(100vw - 32px));background:#090909;border:1px solid #d8bd83;border-radius:12px;overflow:hidden;box-shadow:0 8px 35px #0008}.music-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.music-note{font-size:10px;color:#ead9b4;text-align:center;padding:7px}
+.music-frame{position:fixed;z-index:-1;left:-10px;bottom:-10px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;border:0;background:transparent;box-shadow:none}.music-frame iframe{display:block;width:1px;height:1px;border:0}
 @media(max-width:560px){.wrap{padding:62px 13px 125px}.memory{padding:43px 26px 48px}.memory:before{inset:8px}.letter{font-size:18px}.stamp{width:60px;height:60px;right:23px;bottom:80px}.controls{top:12px;right:12px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -55,7 +55,7 @@ button:hover{background:#4a3826}
 <div class="stamp">HAPPY<br>NEW YEAR<br>✦ 2027 ✦</div>
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
-<div class="music-frame" id="musicFrame"><iframe title="Ngày Xuân Long Phụng Sum Vầy" src="https://www.youtube.com/embed/jFmK00l2tFI?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="music-note">Nếu trình duyệt chặn tự phát có tiếng, hãy nhấn Play trong khung video.</div></div>
+<div class="music-frame" id="musicFrame"><iframe title="Nhạc nền Ngày Xuân Long Phụng Sum Vầy" src="https://www.youtube.com/embed/jFmK00l2tFI?autoplay=1&mute=0&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script>
 (()=>{const params=new URLSearchParams(location.search);const raw=(params.get('name')||'Người bạn thân mến').trim().slice(0,40);const nameNode=document.getElementById('typedName');let i=0;function type(){if(i<raw.length){nameNode.textContent+=raw.charAt(i++);setTimeout(type,105)}else{document.getElementById('cursor').style.display='none';['line1','line2','line3','line4'].forEach((id,index)=>setTimeout(()=>document.getElementById(id).classList.add('show'),450+index*1250));setTimeout(()=>document.getElementById('signature').classList.add('show'),5700)}}setTimeout(type,750);
 const music=document.getElementById('musicFrame'),toggle=document.getElementById('musicToggle');let on=true;toggle.addEventListener('click',()=>{if(on){music.style.display='none';toggle.textContent='♫ Mở nhạc';on=false}else{music.style.display='block';toggle.textContent='♫ Tắt nhạc';on=true}});
