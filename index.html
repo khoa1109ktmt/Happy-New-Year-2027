@@ -37,18 +37,16 @@ button:hover{border-color:var(--gold);background:#292317}
 
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 
-/* Lunar New Year countdown */
-.tet-countdown{position:relative;z-index:2;padding:58px 18px 72px;text-align:center;background:linear-gradient(180deg,#09090900,#17140f 24%,#100f0d);border-top:1px solid #b99a5b30}
-.tet-countdown .eyebrow{margin-bottom:10px}
-.tet-countdown h2{font:500 clamp(30px,5vw,46px)/1.1 'Cormorant Garamond',serif;color:#f1e6ca;margin:0}
-.tet-date{color:#b9a77e;font-size:11px;letter-spacing:.16em;margin:12px 0 26px}
-.tet-clock{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);flex-wrap:wrap}
-.tet-unit{width:clamp(68px,15vw,112px);padding:15px 8px 13px;border:1px solid #b99a5b66;border-radius:12px;background:linear-gradient(145deg,#211c13dd,#100f0ddd);box-shadow:0 8px 28px #0004}
-.tet-unit strong{display:block;font:500 clamp(29px,6vw,43px)/1 'Cormorant Garamond',serif;color:#f3d99f;font-variant-numeric:tabular-nums}
-.tet-unit span{display:block;margin-top:8px;color:#b9a77e;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
-.tet-note{color:#a99b7d;font-size:11px;margin:22px 0 0;letter-spacing:.05em}
-@media(max-width:560px){.tet-countdown{padding:44px 12px 60px}.tet-unit{width:calc(25% - 7px);min-width:62px;padding:13px 4px}.tet-unit span{font-size:8px;letter-spacing:.08em}}
-
+/* Compact Lunar New Year countdown inside the hero card */
+.tet-countdown{width:min(470px,100%);margin:28px auto 0;padding:17px 16px 15px;border-top:1px solid #b99a5b55;background:linear-gradient(180deg,#b99a5b0b,#17140f44);border-radius:14px}
+.tet-kicker{margin:0 0 5px;color:var(--gold);font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+.tet-countdown h2{font:500 clamp(20px,3vw,27px)/1.1 'Cormorant Garamond',serif;color:var(--pale);margin:0}
+.tet-date{color:#a99b7d;font-size:8px;letter-spacing:.15em;margin:7px 0 12px}
+.tet-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tet-unit{min-width:0;padding:9px 4px 8px;border:1px solid #b99a5b55;border-radius:9px;background:#100f0ddd}
+.tet-unit strong{display:block;font:500 clamp(22px,4vw,30px)/1 'Cormorant Garamond',serif;color:#f3d99f;font-variant-numeric:tabular-nums}
+.tet-unit span{display:block;margin-top:5px;color:#b9a77e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:560px){.tet-countdown{margin-top:20px;padding:13px 10px 11px}.tet-clock{gap:5px}.tet-unit{padding:8px 2px 7px}.tet-unit strong{font-size:23px}.tet-unit span{font-size:7px;letter-spacing:.07em}.signature{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -66,21 +64,21 @@ button:hover{border-color:var(--gold);background:#292317}
 <p class="sub">Mong những điều tốt đẹp sẽ tìm đến, những dự định sẽ thành hiện thực và mỗi ngày trôi qua đều có một lý do để mỉm cười. Chúc một năm mới bình an, mạnh khỏe và thành công.</p>
 <div class="wishes"><span>Bình an</span><span>May mắn</span><span>Thành công</span><span>Hạnh phúc</span></div>
 <div class="signature">With warmest wishes<b>Andiez-MiddleG</b></div>
-</section>
-<div class="bottom">Make every moment golden · 2027</div>
-</main>
-<section class="tet-countdown" aria-label="Đếm ngược đến Tết Nguyên Đán 2027">
-  <p class="eyebrow">Xuân Đinh Mùi · 2027</p>
+<div class="tet-countdown" aria-label="Đếm ngược đến Tết Nguyên Đán 2027">
+  <p class="tet-kicker">Xuân Đinh Mùi · 2027</p>
   <h2>Đếm ngược đến Tết Âm lịch</h2>
-  <p class="tet-date">MÙNG 1 TẾT · THỨ BẢY, 06.02.2027</p>
+  <p class="tet-date">MÙNG 1 TẾT · 06.02.2027</p>
   <div class="tet-clock" id="tetClock" role="timer" aria-live="off">
     <div class="tet-unit"><strong id="tetDays">--</strong><span>Ngày</span></div>
     <div class="tet-unit"><strong id="tetHours">--</strong><span>Giờ</span></div>
     <div class="tet-unit"><strong id="tetMinutes">--</strong><span>Phút</span></div>
     <div class="tet-unit"><strong id="tetSeconds">--</strong><span>Giây</span></div>
   </div>
-  <p class="tet-note" id="tetNote">Chờ đón một mùa xuân mới, bình an và nhiều may mắn ✦</p>
+</div>
 </section>
+<div class="bottom">Make every moment golden · 2027</div>
+</main>
+
 <script>
 (()=>{
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
