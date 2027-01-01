@@ -34,7 +34,7 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
-.music-frame{display:none;position:fixed;z-index:5;left:20px;bottom:20px;width:min(300px,calc(100vw - 40px));aspect-ratio:16/9;border:1px solid #b99a5b88;border-radius:12px;overflow:hidden;background:#080808;box-shadow:0 12px 40px #0009}.music-frame iframe{width:100%;height:100%;border:0;display:block}
+.music-frame{display:none;position:fixed;z-index:6;left:20px;bottom:20px;width:min(360px,calc(100vw - 40px));border:1px solid #d8bd83;border-radius:14px;overflow:hidden;background:#080808;box-shadow:0 12px 40px #000b}.music-frame iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;display:block}.music-note{padding:8px 12px;color:#ead9b4;font-size:11px;text-align:center;line-height:1.5}
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -60,41 +60,72 @@ button:hover{border-color:var(--gold);background:#292317}
 <script>
 (()=>{
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
-let w=0,h=0,particles=[],raf=0;
-const resize=()=>{const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)};
+let w=0,h=0,particles=[],rockets=[],lastAuto=0,lastSalvo=0;
+const palette=['#fff6d5','#ffd166','#ff9f1c','#ff5e7e','#ff4d6d','#c77dff','#7bdff2','#80ed99','#ffffff'];
+const resize=()=>{const d=Math.min(devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)};
 addEventListener('resize',resize);resize();
-const colors=['#f5d995','#d7ae62','#fff0c2','#b98a45','#f8e7b6'];
-function burst(x=Math.random()*w,y=Math.random()*h*.55,count=75){
- for(let i=0;i<count;i++){const a=Math.PI*2*i/count+Math.random()*.08,s=1.1+Math.random()*4.1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*35,max:90,size:.8+Math.random()*1.8,color:colors[Math.floor(Math.random()*colors.length)]})}
+function burst(x,y,count=115,power=1){
+ const hue=palette[Math.floor(Math.random()*palette.length)];
+ for(let i=0;i<count;i++){
+  const a=Math.PI*2*i/count+Math.random()*.12, speed=(1.2+Math.random()*4.8)*power;
+  const c=Math.random()<.25?palette[Math.floor(Math.random()*palette.length)]:hue;
+  particles.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:65+Math.random()*45,max:110,size:.8+Math.random()*2.1,color:c,twinkle:Math.random()});
+ }
+ if(particles.length>1900)particles.splice(0,particles.length-1900);
 }
-function tick(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(Math.random()<.025)burst();raf=requestAnimationFrame(tick)}
-tick();setTimeout(()=>burst(w*.5,h*.28,110),500);setTimeout(()=>burst(w*.25,h*.35,65),1200);setTimeout(()=>burst(w*.77,h*.3,70),1900);
-document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),110);});
+function launch(x=Math.random()*w,y=h*(.15+Math.random()*.35)){
+ rockets.push({x,y:h+8,targetY:y,vx:(Math.random()-.5)*1.5,vy:-(7+Math.random()*3),color:palette[Math.floor(Math.random()*palette.length)]});
+}
+function tick(t){
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(5,6,8,.20)';ctx.fillRect(0,0,w,h);
+ ctx.globalCompositeOperation='lighter';
+ for(let i=rockets.length-1;i>=0;i--){
+  const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
+  ctx.globalAlpha=.9;ctx.fillStyle=r.color;ctx.shadowBlur=14;ctx.shadowColor=r.color;ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();
+  if(r.y<=r.targetY||r.vy>=-1){burst(r.x,r.y,95+Math.floor(Math.random()*65),.9+Math.random()*.35);rockets.splice(i,1);}
+ }
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.035;p.life--;
+  const alpha=Math.max(0,p.life/p.max);ctx.globalAlpha=alpha;ctx.strokeStyle=p.color;ctx.fillStyle=p.color;ctx.shadowBlur=10;ctx.shadowColor=p.color;ctx.lineWidth=p.size*.8;
+  ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+  if(p.twinkle>.72&&Math.random()>.72){ctx.beginPath();ctx.arc(p.x,p.y,p.size*1.5,0,Math.PI*2);ctx.fill();}
+  if(p.life<=0)particles.splice(i,1);
+ }
+ ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ if(t-lastAuto>850){launch();lastAuto=t;}
+ if(t-lastSalvo>3100){launch(w*.22,h*.28);launch(w*.5,h*.18);launch(w*.78,h*.3);lastSalvo=t;}
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+setTimeout(()=>{burst(w*.5,h*.25,190,1.25);launch(w*.22,h*.3);launch(w*.78,h*.28)},350);
+document.getElementById('burst').addEventListener('click',()=>{
+ for(let i=0;i<5;i++)launch(w*(.12+Math.random()*.76),h*(.12+Math.random()*.42));
+ burst(w*(.2+Math.random()*.6),h*(.12+Math.random()*.35),170,1.2);
+});
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}document.getElementById('greeting').innerHTML='Chúc mừng năm mới 2027,<br><span style="color:#d8bd83">'+name.replace(/[&<>"\']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>!';document.getElementById('nameForm').style.display='none';document.querySelector('.sub').textContent='Chúc bạn một năm mới bình an, mạnh khỏe, gặp nhiều may mắn và thành công. Mong mọi dự định đều thuận lợi và những điều tốt đẹp nhất sẽ đến với bạn.';burst(w*.5,h*.3,130);});
 let playing=false;
 const soundButton=document.getElementById('sound');
 const musicFrame=document.getElementById('musicFrame');
 const youtubeVideoId='TbLT12eg-lw';
 soundButton.addEventListener('click',()=>{
-  if(!playing){
-    const iframe=document.createElement('iframe');
-    iframe.title='Take Me To Your Heart - Michael Learns To Rock';
-    iframe.src='https://www.youtube-nocookie.com/embed/'+youtubeVideoId+'?autoplay=1&controls=1&loop=1&playlist='+youtubeVideoId+'&playsinline=1&rel=0';
-    iframe.allow='autoplay; encrypted-media; picture-in-picture';
-    iframe.referrerPolicy='strict-origin-when-cross-origin';
-    iframe.allowFullscreen=true;
-    musicFrame.replaceChildren(iframe);
-    musicFrame.style.display='block';
-    soundButton.textContent='♫ Tắt nhạc';
-    soundButton.setAttribute('aria-pressed','true');
-    playing=true;
-  }else{
-    musicFrame.replaceChildren();
-    musicFrame.style.display='none';
-    soundButton.textContent='♫ Phát Take Me To Your Heart';
-    soundButton.setAttribute('aria-pressed','false');
-    playing=false;
-  }
+ if(!playing){
+  const iframe=document.createElement('iframe');
+  iframe.title='Take Me To Your Heart - Michael Learns To Rock';
+  iframe.src='https://www.youtube.com/embed/'+youtubeVideoId+'?autoplay=1&controls=1&playsinline=1&rel=0&modestbranding=1';
+  iframe.allow='autoplay; encrypted-media; picture-in-picture; web-share';
+  iframe.referrerPolicy='strict-origin-when-cross-origin';
+  iframe.allowFullscreen=true;
+  const note=document.createElement('div');note.className='music-note';note.textContent='Nếu nhạc chưa tự phát, hãy nhấn nút Play trong khung video.';
+  musicFrame.replaceChildren(iframe,note);
+  musicFrame.style.display='block';
+  soundButton.textContent='♫ Tắt nhạc';
+  soundButton.setAttribute('aria-pressed','true');
+  playing=true;
+ }else{
+  musicFrame.replaceChildren();musicFrame.style.display='none';
+  soundButton.textContent='♫ Phát Take Me To Your Heart';
+  soundButton.setAttribute('aria-pressed','false');playing=false;
+ }
 });
 })();
 </script>
