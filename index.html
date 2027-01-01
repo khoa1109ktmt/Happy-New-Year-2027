@@ -40,6 +40,19 @@ button:hover{border-color:var(--gold);background:#292317}
 
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;left:auto;transform:translateX(50%);gap:6px}.site-visits{gap:5px;padding:0}.site-visits-label{font-size:7px;letter-spacing:.06em}.site-visits .counterapi{font-size:10px}.actions button{padding:9px 11px;font-size:10px}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 
+/* Warm hanging LED garland */
+.led-garland{position:fixed;z-index:1;top:0;left:0;width:100%;height:92px;pointer-events:none;overflow:visible}
+.led-garland svg{display:block;width:100%;height:100%;overflow:visible}
+.led-wire{fill:none;stroke:#766044;stroke-width:2.1;stroke-linecap:round;filter:drop-shadow(0 1px 2px #000)}
+.led-bulb{transform-box:fill-box;transform-origin:center;animation:ledGlow 2.8s ease-in-out infinite}
+.led-bulb:nth-of-type(3n){animation-delay:-.8s}
+.led-bulb:nth-of-type(3n + 1){animation-delay:-1.7s}
+.led-glow{opacity:.32;filter:blur(5px)}
+.led-glass{stroke:#f1d49a;stroke-width:1;fill:#ffe7ae}
+@keyframes ledGlow{0%,100%{opacity:.58;filter:drop-shadow(0 0 3px #f5d28a)}50%{opacity:1;filter:drop-shadow(0 0 10px #ffe4a6)}}
+@media(max-width:560px){.led-garland{height:70px}.led-wire{stroke-width:2.5}.led-glow{opacity:.38}}
+@media(prefers-reduced-motion:reduce){.led-bulb{animation:none;opacity:.9}}
+
 /* Compact Lunar New Year countdown inside the hero card */
 .tet-countdown{width:min(470px,100%);margin:28px auto 0;padding:17px 16px 15px;border-top:1px solid #b99a5b55;background:linear-gradient(180deg,#b99a5b0b,#17140f44);border-radius:14px}
 .tet-kicker{margin:0 0 5px;color:var(--gold);font-size:9px;letter-spacing:.25em;text-transform:uppercase}
@@ -107,6 +120,25 @@ button:hover{border-color:var(--gold);background:#292317}
 </style>
 </head>
 <body>
+<div class="led-garland" aria-hidden="true">
+<svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path class="led-wire" d="M-10 7 C115 8 130 55 245 55 S380 8 490 8 S625 57 740 57 S875 8 990 8 S1125 56 1240 56 S1370 8 1450 8"/>
+<g class="led-bulb"><path d="M105 25v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="105" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="105" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M190 47v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="190" cy="67" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="190" cy="67" r="4.2"/></g>
+<g class="led-bulb"><path d="M275 48v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="275" cy="68" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="275" cy="68" r="4.2"/></g>
+<g class="led-bulb"><path d="M365 25v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="365" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="365" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M455 9v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="455" cy="27" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="455" cy="27" r="4.2"/></g>
+<g class="led-bulb"><path d="M545 23v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="545" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="545" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M635 48v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="635" cy="67" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="635" cy="67" r="4.2"/></g>
+<g class="led-bulb"><path d="M725 50v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="725" cy="69" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="725" cy="69" r="4.2"/></g>
+<g class="led-bulb"><path d="M815 24v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="815" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="815" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M905 8v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="905" cy="26" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="905" cy="26" r="4.2"/></g>
+<g class="led-bulb"><path d="M995 23v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="995" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="995" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M1085 48v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="1085" cy="67" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="1085" cy="67" r="4.2"/></g>
+<g class="led-bulb"><path d="M1175 49v9" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="1175" cy="68" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="1175" cy="68" r="4.2"/></g>
+<g class="led-bulb"><path d="M1265 24v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="1265" cy="42" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="1265" cy="42" r="4.2"/></g>
+<g class="led-bulb"><path d="M1355 9v10" stroke="#8d7047" stroke-width="1.6"/><circle class="led-glow" cx="1355" cy="27" r="10" fill="#ffe0a0"/><circle class="led-glass" cx="1355" cy="27" r="4.2"/></g>
+</svg></div>
 <canvas id="fireworks" aria-hidden="true"></canvas>
 <div class="actions">
 <button id="burst" type="button">✦ Pháo hoa</button>
