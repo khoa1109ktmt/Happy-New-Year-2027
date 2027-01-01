@@ -30,6 +30,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 .sign{text-align:right;margin:34px auto 0;max-width:570px;color:#8b765c;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}.sign.show{opacity:1}
 .sign strong{display:block;font:500 30px 'Cormorant Garamond',serif;color:#9b7540;letter-spacing:.04em;text-transform:none;margin-top:5px}
 .footer{text-align:center;color:#e3d2b3;font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 0}
+/* Little New Year goat companion */
+.goat{position:absolute;left:clamp(18px,5vw,48px);bottom:20px;width:112px;height:112px;z-index:2;pointer-events:none;transform-origin:50% 90%;animation:goat-bob 3.2s ease-in-out infinite;filter:drop-shadow(0 5px 3px #6f543322)}
+.goat .tail{transform-origin:82px 49px;animation:goat-tail .8s ease-in-out infinite alternate}
+.goat .ear-left,.goat .ear-right{transform-origin:center;animation:goat-ear 3.2s ease-in-out infinite}
+@keyframes goat-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes goat-tail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+@keyframes goat-ear{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-8deg)}95%{transform:rotate(5deg)}}
+@media(max-width:560px){.goat{width:76px;height:76px;left:16px;bottom:14px;opacity:.9}}
+
 .controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
 button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{background:#4a3826}
@@ -54,6 +63,24 @@ button:hover{background:#4a3826}
 </div>
 <div class="sign" id="signature">With warmest wishes<strong>Andiez-MiddleG</strong></div>
 <div class="stamp">HAPPY<br>NEW YEAR<br>✦ 2027 ✦</div>
+<svg class="goat" viewBox="0 0 120 120" role="img" aria-label="Chú dê nhỏ hoạt hình chúc mừng năm mới">
+  <g class="tail"><path d="M88 54 Q102 45 104 57" fill="none" stroke="#a77b48" stroke-width="5" stroke-linecap="round"/><path d="M103 56 Q109 50 112 57 Q108 64 102 61" fill="#e8d3ad" stroke="#a77b48" stroke-width="1.5"/></g>
+  <path d="M32 72 Q24 67 25 57 Q30 50 37 56" fill="#f3e4c7" stroke="#9c7449" stroke-width="2"/>
+  <ellipse cx="60" cy="69" rx="31" ry="23" fill="#f3e4c7" stroke="#9c7449" stroke-width="2"/>
+  <path d="M42 84 L40 101 M55 87 L55 102 M76 85 L78 101" fill="none" stroke="#9c7449" stroke-width="5" stroke-linecap="round"/>
+  <path d="M35 101h10 M50 102h10 M73 101h10" stroke="#9c7449" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 54 Q72 35 88 34 Q101 37 100 55 L94 72 Q84 82 72 71Z" fill="#f3e4c7" stroke="#9c7449" stroke-width="2"/>
+  <path class="ear-left" d="M76 42 Q61 31 57 42 Q64 52 76 51Z" fill="#e8c4b5" stroke="#9c7449" stroke-width="2"/>
+  <path class="ear-right" d="M94 42 Q108 30 112 41 Q106 52 96 51Z" fill="#e8c4b5" stroke="#9c7449" stroke-width="2"/>
+  <path d="M80 35 Q75 20 83 17 Q91 24 88 36 M93 34 Q99 18 106 22 Q109 30 99 39" fill="#d9b77f" stroke="#9c7449" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M80 62 Q84 58 88 62" fill="none" stroke="#9c7449" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="82" cy="54" r="2.2" fill="#49382c"/><circle cx="97" cy="54" r="2.2" fill="#49382c"/>
+  <ellipse cx="90" cy="65" rx="6" ry="4.5" fill="#d98f83"/>
+  <path d="M86 70 Q90 74 94 70" fill="none" stroke="#9c7449" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M53 51 Q60 45 66 51" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M45 68 Q50 63 55 68" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c29a5e"/>
+</svg>
 </article></div>
 <p class="footer">May this year become a beautiful memory</p>
 <script>
