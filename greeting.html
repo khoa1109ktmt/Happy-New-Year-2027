@@ -67,6 +67,28 @@ button:hover{background:#4a3826}
 @media(prefers-reduced-motion:reduce){.led-bulb{animation:none;opacity:.9}}
 
 
+
+/* Paper collection */
+.paper-picker{width:min(760px,calc(100% - 28px));margin:18px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative;z-index:6}
+.paper-picker button,.export-actions button{border:1px solid #d7c29a88;background:#211b16dd;color:#f2e4c8;padding:10px 14px;border-radius:24px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.paper-picker button[aria-pressed="true"]{background:#b18a4d;color:#211b16;border-color:#f0d9a8}
+.export-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto 0;position:relative;z-index:6}
+.export-actions .save-card{background:linear-gradient(135deg,#d7b878,#a77b3c);color:#241b12;border-color:#f0d9a8;font-weight:600}
+.paper-hint{text-align:center;color:#e3d2b3;font-size:10px;letter-spacing:.06em;margin:9px 14px 0;position:relative;z-index:5}
+.memory[data-paper="ivory"]{background:linear-gradient(135deg,#fffdf4,#eee8d7);border:1px solid #fff}
+.memory[data-paper="ivory"]:before{border:1px solid #c9bfa5}
+.memory[data-paper="ivory"] .year,.memory[data-paper="ivory"] .name,.memory[data-paper="ivory"] .sign strong{color:#65745d}
+.memory[data-paper="ivory"] .rule:before,.memory[data-paper="ivory"] .rule:after{background:#aab59b}
+.memory[data-paper="sepia"]{background:linear-gradient(135deg,#e8d2a9,#c9aa78);border:1px solid #f2dfb9;box-shadow:0 28px 90px #0009,inset 0 0 55px #8b633b55}
+.memory[data-paper="sepia"]:before{inset:15px;border:3px double #89643c}
+.memory[data-paper="sepia"] .year,.memory[data-paper="sepia"] .name,.memory[data-paper="sepia"] .sign strong{color:#754522}
+.memory[data-paper="rose"]{background:linear-gradient(135deg,#f5e4dc,#e8cfc2);border:1px solid #fff4ee}
+.memory[data-paper="rose"]:before{border:1px dashed #b77e70}
+.memory[data-paper="rose"] .year,.memory[data-paper="rose"] .name,.memory[data-paper="rose"] .sign strong{color:#995d58}
+.memory[data-paper="botanical"]{background:linear-gradient(135deg,#e5eadb,#d2dcc5);border:1px solid #f3f4e8}
+.memory[data-paper="botanical"]:before{inset:13px;border:1px solid #849477}
+.memory[data-paper="botanical"] .year,.memory[data-paper="botanical"] .name,.memory[data-paper="botanical"] .sign strong{color:#526b4b}
+@media(max-width:560px){.paper-picker{gap:6px}.paper-picker button{padding:9px 11px;font-size:10px}.export-actions button{padding:11px 14px}}
 </style>
 </head>
 <body>
@@ -110,6 +132,15 @@ button:hover{background:#4a3826}
 <div class="stamp">HAPPY<br>NEW YEAR<br>✦ 2027 ✦</div>
 
 </article></div>
+<div class="paper-picker" role="group" aria-label="Chọn mẫu giấy thiệp">
+<button type="button" data-paper-choice="classic" aria-pressed="true">Giấy cổ điển</button>
+<button type="button" data-paper-choice="ivory" aria-pressed="false">Thư ngà</button>
+<button type="button" data-paper-choice="sepia" aria-pressed="false">Giấy hoài cổ</button>
+<button type="button" data-paper-choice="rose" aria-pressed="false">Hồng vintage</button>
+<button type="button" data-paper-choice="botanical" aria-pressed="false">Xanh thảo mộc</button>
+</div>
+<div class="export-actions"><button class="save-card" id="exportJpeg" type="button">↓ Lưu thiệp JPEG</button></div>
+<p class="paper-hint" id="exportStatus" aria-live="polite">Chọn mẫu giấy bạn thích, rồi lưu thiệp về thiết bị.</p>
 <p class="footer">May this year become a beautiful memory</p>
 <p class="privacy-note" id="saveStatus" aria-live="polite">Tên người nhận, mã lời chúc và thời gian sẽ được lưu; nội dung 4 đoạn không được gửi lên máy chủ.</p>
 <div class="memory-visits" aria-label="Tổng lượt ghé thăm website">
@@ -211,6 +242,50 @@ lines.forEach((node,index)=>node.textContent=selectedWish[index]);
     status.textContent='Chưa lưu được nhật ký. Vui lòng thử tải lại trang sau ít phút.';
   }
 })();
+
+/* Paper selection and local high-resolution JPEG export. */
+const memoryCard=document.querySelector('.memory');
+const paperButtons=[...document.querySelectorAll('[data-paper-choice]')];
+paperButtons.forEach(button=>button.addEventListener('click',()=>{
+ const choice=button.dataset.paperChoice;
+ memoryCard.dataset.paper=choice==='classic'?'classic':choice;
+ paperButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ document.getElementById('exportStatus').textContent='Đã chọn mẫu '+button.textContent+'. Bạn có thể lưu thiệp JPEG.';
+}));
+document.getElementById('exportJpeg').addEventListener('click',async()=>{
+ const button=document.getElementById('exportJpeg'),status=document.getElementById('exportStatus');
+ const paragraphs=lines.map(node=>node.textContent.trim());
+ if(!nameNode.textContent.trim()||paragraphs.some(value=>!value)){status.textContent='Vui lòng chờ hiệu ứng hiện lời chúc hoàn tất rồi thử lại.';return;}
+ button.disabled=true;button.textContent='Đang tạo thiệp…';status.textContent='Đang chuẩn bị ảnh chất lượng cao…';
+ try{
+  await document.fonts.ready;
+  const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=2000;
+  const ctx=canvas.getContext('2d');
+  const palettes={classic:['#f8f0df','#eee0c5','#9e7944','#554536','#b89a6b'],ivory:['#fffdf4','#eee8d7','#65745d','#4d5145','#aab59b'],sepia:['#e8d2a9','#c9aa78','#754522','#503b29','#89643c'],rose:['#f5e4dc','#e8cfc2','#995d58','#59413d','#b77e70'],botanical:['#e5eadb','#d2dcc5','#526b4b','#3f4d3b','#849477']};
+  const palette=palettes[memoryCard.dataset.paper||'classic'];
+  const bg=ctx.createLinearGradient(0,0,1600,2000);bg.addColorStop(0,palette[0]);bg.addColorStop(1,palette[1]);ctx.fillStyle=bg;ctx.fillRect(0,0,1600,2000);
+  let seed=2027;for(let i=0;i<18000;i++){seed=(seed*1664525+1013904223)>>>0;const px=seed/4294967296*1600;seed=(seed*1664525+1013904223)>>>0;const py=seed/4294967296*2000;ctx.fillStyle=i%2?'rgba(90,65,38,.035)':'rgba(255,255,255,.12)';ctx.fillRect(px,py,1.5,1.5);}
+  ctx.strokeStyle=palette[4];ctx.lineWidth=3;ctx.strokeRect(54,54,1492,1892);ctx.lineWidth=1.5;ctx.strokeRect(72,72,1456,1856);
+  ctx.lineWidth=4;for(const corner of [[105,105,1,1],[1495,105,-1,1],[105,1895,1,-1],[1495,1895,-1,-1]]){const [cx,cy,sx,sy]=corner;ctx.beginPath();ctx.moveTo(cx,cy+sy*95);ctx.bezierCurveTo(cx,cy+sy*25,cx+sx*25,cy,cx+sx*95,cy);ctx.stroke();ctx.beginPath();ctx.arc(cx+sx*34,cy+sy*34,12,0,Math.PI*2);ctx.stroke();}
+  ctx.textAlign='center';ctx.fillStyle=palette[2];ctx.font='500 30px "Be Vietnam Pro"';ctx.fillText('A LITTLE MEMORY TO KEEP · 01.01.2027',800,190);
+  ctx.font='500 190px "Cormorant Garamond"';ctx.fillText('2027',800,390);
+  ctx.strokeStyle=palette[4];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(570,455);ctx.lineTo(1030,455);ctx.stroke();ctx.font='36px serif';ctx.fillText('✦',800,468);
+  ctx.fillStyle=palette[3];ctx.font='italic 48px "Cormorant Garamond"';ctx.fillText('Gửi đến',800,565);
+  let nameSize=76;ctx.font='600 '+nameSize+'px "Cormorant Garamond"';while(ctx.measureText(nameNode.textContent).width>1320&&nameSize>48){nameSize-=2;ctx.font='600 '+nameSize+'px "Cormorant Garamond"';}ctx.fillStyle=palette[2];ctx.fillText(nameNode.textContent,800,665);
+  ctx.textAlign='left';ctx.fillStyle=palette[3];ctx.font='42px "Patrick Hand"';
+  const maxWidth=1260,lineHeight=62;let y=820;
+  for(const paragraph of paragraphs){const words=paragraph.split(/\s+/);let line='';const wrapped=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){wrapped.push(line);line=word;}else line=test;}if(line)wrapped.push(line);for(const row of wrapped){if(y>1580)throw new Error('Lời chúc quá dài để xuất vừa khung thiệp.');ctx.fillText(row,170,y);y+=lineHeight;}y+=34;}
+  ctx.textAlign='right';ctx.fillStyle=palette[2];ctx.font='italic 25px "Be Vietnam Pro"';ctx.fillText('WITH WARMEST WISHES',1390,1770);ctx.font='500 66px "Cormorant Garamond"';ctx.fillText('Andiez-MiddleG',1390,1840);
+  ctx.textAlign='center';ctx.font='24px "Be Vietnam Pro"';ctx.fillStyle=palette[2];ctx.fillText('HAPPY NEW YEAR 2027',800,1930);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));if(!blob)throw new Error('Trình duyệt không thể tạo ảnh JPEG.');
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;
+  const safeName=(raw.replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-|-$/g,'')||'Memory');
+  link.download='Happy-New-Year-2027-'+safeName+'.jpg';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status.textContent='Đã tạo thiệp JPEG độ phân giải 1600 × 2000 px.';
+ }catch(error){console.error('Lỗi xuất thiệp:',error);status.textContent=error.message||'Không thể xuất thiệp. Vui lòng thử lại.';}
+ finally{button.disabled=false;button.textContent='↓ Lưu thiệp JPEG';}
+});
+
 function typeText(node,text,speed,onDone){let i=0;node.textContent='';function step(){if(i<text.length){node.textContent+=text.charAt(i++);setTimeout(step,speed)}else if(onDone)onDone()}step()}function typeLines(index){if(index>=lines.length){cursor.style.display='none';document.getElementById('signature').classList.add('show');return}const node=lines[index],text=node.textContent;node.classList.add('show');typeText(node,text,32,()=>setTimeout(()=>typeLines(index+1),350))}setTimeout(()=>typeText(nameNode,raw,105,()=>{cursor.style.display='inline-block';setTimeout(()=>typeLines(0),500)}),750);
 const c=document.getElementById('sparkles'),x=c.getContext('2d');let dots=[],last=0,raf=0,visible=!document.hidden;function resize(){const d=Math.min(devicePixelRatio||1,1.1);c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();function seedDust(){dots=[];const amount=Math.min(240,Math.max(160,Math.round(innerWidth*innerHeight/4200)));for(let n=0;n<amount;n++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.1+Math.random()*2.0,phase:Math.random()*6.28,speed:.15+Math.random()*.27,drift:(Math.random()-.5)*1.5,alpha:.68+Math.random()*.32,twinkle:.045+Math.random()*.075});}document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&!raf){last=0;raf=requestAnimationFrame(draw)}});function draw(now=0){raf=0;if(!visible)return;if(now-last<24){raf=requestAnimationFrame(draw);return}last=now;x.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.phase+=p.twinkle;p.y-=p.speed;p.x+=Math.sin(p.phase)*1.05+p.drift;if(p.y<-10){p.y=innerHeight+10;p.x=Math.random()*innerWidth}x.globalAlpha=p.alpha*(.58+.42*Math.sin(p.phase));x.fillStyle='#fff0d1';x.shadowColor='rgba(255,224,174,.98)';x.shadowBlur=p.r*4.2;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}x.shadowBlur=0;x.globalAlpha=1;raf=requestAnimationFrame(draw)}seedDust();addEventListener('resize',seedDust);raf=requestAnimationFrame(draw);
 })();
