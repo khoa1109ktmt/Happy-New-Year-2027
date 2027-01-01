@@ -24,7 +24,7 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 .ornament:before,.ornament:after{content:"";height:1px;width:clamp(42px,10vw,100px);background:linear-gradient(90deg,transparent,#b99a5b)}
 .ornament:after{transform:scaleX(-1)}
 .diamond{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
-.message{font-family:'Cormorant Garamond',serif;font-size:clamp(23px,3.5vw,34px);line-height:1.35;color:#eee2c9;max-width:690px;margin:0 auto}
+.name-form{display:flex;justify-content:center;gap:10px;max-width:430px;margin:0 auto 26px;flex-wrap:wrap}.name-form input{flex:1;min-width:210px;background:#11110f;border:1px solid #b99a5b88;border-radius:30px;padding:14px 20px;color:#f5eddd;font:inherit;font-size:13px;outline:none;text-align:center}.name-form input::placeholder{color:#94866b}.name-form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8bd8320}.name-form button{padding:13px 22px;background:#b99a5b;color:#17130b;border:0;font-weight:600}.name-form button:hover{background:#e0c78e}.message{font-family:'Cormorant Garamond',serif;font-size:clamp(23px,3.5vw,34px);line-height:1.35;color:#eee2c9;max-width:690px;margin:0 auto}
 .sub{font-size:13px;line-height:2;color:#bdb29d;max-width:550px;margin:18px auto 0;font-weight:300}
 .wishes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:32px auto 0}
 .wishes span{border:1px solid #b99a5b50;border-radius:30px;padding:9px 16px;color:#d7c59f;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -47,7 +47,8 @@ button:hover{border-color:var(--gold);background:#292317}
 <p class="eyebrow">Chào đón năm mới</p>
 <h1>Happy<span>New Year</span></h1>
 <div class="ornament"><i class="diamond"></i><i class="diamond"></i><i class="diamond"></i></div>
-<p class="message">Chúc bạn một năm 2027<br>rực rỡ theo cách riêng của mình.</p>
+<form class="name-form" id="nameForm"><input id="visitorName" type="text" maxlength="40" autocomplete="name" placeholder="Nhập tên của bạn..." aria-label="Tên của bạn" required><button type="submit">Gửi lời chúc ✦</button></form>
+<p class="message" id="greeting" aria-live="polite">Nhập tên của bạn để nhận lời chúc năm mới 2027.</p>
 <p class="sub">Mong những điều tốt đẹp sẽ tìm đến, những dự định sẽ thành hiện thực và mỗi ngày trôi qua đều có một lý do để mỉm cười. Chúc một năm mới bình an, mạnh khỏe và thành công.</p>
 <div class="wishes"><span>Bình an</span><span>May mắn</span><span>Thành công</span><span>Hạnh phúc</span></div>
 <div class="signature">With warmest wishes<b>Andiez-MiddleG</b></div>
@@ -67,6 +68,7 @@ function burst(x=Math.random()*w,y=Math.random()*h*.55,count=75){
 function tick(){ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(Math.random()<.025)burst();raf=requestAnimationFrame(tick)}
 tick();setTimeout(()=>burst(w*.5,h*.28,110),500);setTimeout(()=>burst(w*.25,h*.35,65),1200);setTimeout(()=>burst(w*.77,h*.3,70),1900);
 document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),110);});
+document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}document.getElementById('greeting').innerHTML='Chúc mừng năm mới 2027,<br><span style="color:#d8bd83">'+name.replace(/[&<>"\']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</span>!';document.getElementById('nameForm').style.display='none';document.querySelector('.sub').textContent='Chúc bạn một năm mới bình an, mạnh khỏe, gặp nhiều may mắn và thành công. Mong mọi dự định đều thuận lợi và những điều tốt đẹp nhất sẽ đến với bạn.';burst(w*.5,h*.3,130);});
 let audio=null,playing=false,osc=[],timer=null;
 function startSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const master=audio.createGain();master.gain.value=.035;master.connect(audio.destination);const notes=[261.63,329.63,392,523.25,392,329.63,293.66,349.23];let i=0;timer=setInterval(()=>{if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.7,audio.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.65);o.connect(g);g.connect(master);o.start();o.stop(audio.currentTime+.7);},520)}
 document.getElementById('sound').addEventListener('click',async e=>{const b=e.currentTarget;if(!playing){startSound();if(audio&&audio.state==='suspended')await audio.resume();playing=!!audio;b.textContent=playing?'♫ Tắt âm thanh':'♫ Không hỗ trợ âm thanh';}else{clearInterval(timer);audio.close();audio=null;playing=false;b.textContent='♫ Bật âm thanh';}b.setAttribute('aria-pressed',String(playing));});
