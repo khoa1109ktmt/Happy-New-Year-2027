@@ -64,12 +64,12 @@ const resize=()=>{const d=Math.min(devicePixelRatio||1,1.15);w=innerWidth;h=inne
 addEventListener('resize',resize);resize();
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible&&!raf){lastFrame=0;raf=requestAnimationFrame(tick)}});
 const colors=['#f5d995','#d7ae62','#fff0c2','#b98a45','#f8e7b6'];
-function burst(x=Math.random()*w,y=Math.random()*h*.55,count=42){
- for(let i=0;i<count&&particles.length<260;i++){const a=Math.PI*2*i/count+Math.random()*.08,s=1.1+Math.random()*3.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:42+Math.random()*24,max:66,size:.8+Math.random()*1.5,color:colors[Math.floor(Math.random()*colors.length)]})}
+function burst(x=Math.random()*w,y=Math.random()*h*.55,count=52){
+ for(let i=0;i<count&&particles.length<340;i++){const a=Math.PI*2*i/count+Math.random()*.08,s=1.1+Math.random()*3.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:42+Math.random()*24,max:66,size:.8+Math.random()*1.5,color:colors[Math.floor(Math.random()*colors.length)]})}
 }
-function tick(now=0){raf=0;if(!visible)return;if(now-lastFrame<33){raf=requestAnimationFrame(tick);return}lastFrame=now;ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(Math.random()<.006)burst();raf=requestAnimationFrame(tick)}
-raf=requestAnimationFrame(tick);setTimeout(()=>burst(w*.5,h*.28,70),500);setTimeout(()=>burst(w*.25,h*.35,45),1200);setTimeout(()=>burst(w*.77,h*.3,45),1900);
-document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),70);});
+function tick(now=0){raf=0;if(!visible)return;if(now-lastFrame<33){raf=requestAnimationFrame(tick);return}lastFrame=now;ctx.clearRect(0,0,w,h);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(Math.random()<.009)burst();raf=requestAnimationFrame(tick)}
+raf=requestAnimationFrame(tick);setTimeout(()=>burst(w*.5,h*.28,85),500);setTimeout(()=>burst(w*.25,h*.35,58),1200);setTimeout(()=>burst(w*.77,h*.3,58),1900);
+document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),85);});
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}const target=new URL('./greeting.html',window.location.href);target.searchParams.set('name',name);window.location.assign(target.href);});
 const soundButton=document.getElementById('sound');
 soundButton.addEventListener('click',()=>window.open('https://www.youtube.com/watch?v=jFmK00l2tFI','_blank','noopener'));
