@@ -40,7 +40,15 @@ button:hover{border-color:var(--gold);background:#292317}
 /* Compact Lunar New Year countdown inside the hero card */
 .tet-countdown{width:min(470px,100%);margin:28px auto 0;padding:17px 16px 15px;border-top:1px solid #b99a5b55;background:linear-gradient(180deg,#b99a5b0b,#17140f44);border-radius:14px}
 .tet-kicker{margin:0 0 5px;color:var(--gold);font-size:9px;letter-spacing:.25em;text-transform:uppercase}
-.tet-countdown h2{font:500 clamp(20px,3vw,27px)/1.1 'Cormorant Garamond',serif;color:var(--pale);margin:0}
+.tet-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 2px}
+.tet-goat-seal{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border:1px solid #c99e5b;border-radius:50%;background:radial-gradient(circle,#6e261d 0%,#35140f 72%);box-shadow:inset 0 0 0 3px #c99e5b22,0 3px 12px #0005}
+.tet-goat-seal svg{width:43px;height:43px;filter:drop-shadow(0 1px 1px #1c0907)}
+.tet-countdown h2{font:500 clamp(20px,3vw,27px)/1.1 'Cormorant Garamond',serif;color:var(--pale);margin:0;text-align:left}
+.tet-goat-seal .horn{fill:none;stroke:#e8c77f;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.tet-goat-seal .face{fill:#f1dfb9;stroke:#c99e5b;stroke-width:1.7;stroke-linejoin:round}
+.tet-goat-seal .detail{fill:none;stroke:#815437;stroke-width:1.7;stroke-linecap:round}
+.tet-goat-seal .eye{fill:#4b3024}
+
 .tet-date{color:#a99b7d;font-size:8px;letter-spacing:.15em;margin:7px 0 12px}
 .tet-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tet-unit{min-width:0;padding:9px 4px 8px;border:1px solid #b99a5b55;border-radius:9px;background:#100f0ddd}
@@ -66,7 +74,21 @@ button:hover{border-color:var(--gold);background:#292317}
 <div class="signature">With warmest wishes<b>Andiez-MiddleG</b></div>
 <div class="tet-countdown" aria-label="Đếm ngược đến Tết Nguyên Đán 2027">
   <p class="tet-kicker">Xuân Đinh Mùi · 2027</p>
-  <h2>Đếm ngược đến Tết Âm lịch</h2>
+  <div class="tet-heading">
+    <span class="tet-goat-seal" role="img" aria-label="Biểu tượng dê năm Đinh Mùi theo phong cách con giáp Trung Hoa">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="horn" d="M22 22C9 19 9 7 17 7c6 0 7 7 4 10M42 22C55 19 55 7 47 7c-6 0-7 7-4 10"/>
+        <path class="face" d="M19 22Q15 28 18 39Q20 49 32 55Q44 49 46 39Q49 28 45 22Q39 17 32 19Q25 17 19 22Z"/>
+        <path class="face" d="M21 24Q12 19 9 27Q12 35 20 34M43 24Q52 19 55 27Q52 35 44 34"/>
+        <path class="face" d="M24 18Q22 10 28 12L32 18L36 12Q42 10 40 18Q36 22 32 22Q28 22 24 18Z"/>
+        <path class="detail" d="M25 36Q28 33 30 36M34 36Q37 33 39 36M29 43Q32 46 35 43"/>
+        <ellipse cx="32" cy="40" rx="3.5" ry="2.6" fill="#bd8067"/>
+        <path class="detail" d="M32 43V47M28 50Q32 53 36 50"/>
+        <path d="M29 54L32 60L35 54" fill="#d8b46f"/>
+      </svg>
+    </span>
+    <h2>Đếm ngược đến Tết Âm lịch</h2>
+  </div>
   <p class="tet-date">MÙNG 1 TẾT · 06.02.2027</p>
   <div class="tet-clock" id="tetClock" role="timer" aria-live="off">
     <div class="tet-unit"><strong id="tetDays">--</strong><span>Ngày</span></div>
