@@ -36,6 +36,19 @@ button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
 
 @media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
+
+/* Lunar New Year countdown */
+.tet-countdown{position:relative;z-index:2;padding:58px 18px 72px;text-align:center;background:linear-gradient(180deg,#09090900,#17140f 24%,#100f0d);border-top:1px solid #b99a5b30}
+.tet-countdown .eyebrow{margin-bottom:10px}
+.tet-countdown h2{font:500 clamp(30px,5vw,46px)/1.1 'Cormorant Garamond',serif;color:#f1e6ca;margin:0}
+.tet-date{color:#b9a77e;font-size:11px;letter-spacing:.16em;margin:12px 0 26px}
+.tet-clock{display:flex;justify-content:center;gap:clamp(8px,2vw,18px);flex-wrap:wrap}
+.tet-unit{width:clamp(68px,15vw,112px);padding:15px 8px 13px;border:1px solid #b99a5b66;border-radius:12px;background:linear-gradient(145deg,#211c13dd,#100f0ddd);box-shadow:0 8px 28px #0004}
+.tet-unit strong{display:block;font:500 clamp(29px,6vw,43px)/1 'Cormorant Garamond',serif;color:#f3d99f;font-variant-numeric:tabular-nums}
+.tet-unit span{display:block;margin-top:8px;color:#b9a77e;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+.tet-note{color:#a99b7d;font-size:11px;margin:22px 0 0;letter-spacing:.05em}
+@media(max-width:560px){.tet-countdown{padding:44px 12px 60px}.tet-unit{width:calc(25% - 7px);min-width:62px;padding:13px 4px}.tet-unit span{font-size:8px;letter-spacing:.08em}}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -56,6 +69,18 @@ button:hover{border-color:var(--gold);background:#292317}
 </section>
 <div class="bottom">Make every moment golden · 2027</div>
 </main>
+<section class="tet-countdown" aria-label="Đếm ngược đến Tết Nguyên Đán 2027">
+  <p class="eyebrow">Xuân Đinh Mùi · 2027</p>
+  <h2>Đếm ngược đến Tết Âm lịch</h2>
+  <p class="tet-date">MÙNG 1 TẾT · THỨ BẢY, 06.02.2027</p>
+  <div class="tet-clock" id="tetClock" role="timer" aria-live="off">
+    <div class="tet-unit"><strong id="tetDays">--</strong><span>Ngày</span></div>
+    <div class="tet-unit"><strong id="tetHours">--</strong><span>Giờ</span></div>
+    <div class="tet-unit"><strong id="tetMinutes">--</strong><span>Phút</span></div>
+    <div class="tet-unit"><strong id="tetSeconds">--</strong><span>Giây</span></div>
+  </div>
+  <p class="tet-note" id="tetNote">Chờ đón một mùa xuân mới, bình an và nhiều may mắn ✦</p>
+</section>
 <script>
 (()=>{
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
@@ -71,6 +96,13 @@ function tick(now=0){raf=0;if(!visible)return;if(now-lastFrame<33){raf=requestAn
 raf=requestAnimationFrame(tick);setTimeout(()=>burst(w*.5,h*.28,85),500);setTimeout(()=>burst(w*.25,h*.35,58),1200);setTimeout(()=>burst(w*.77,h*.3,58),1900);
 document.getElementById('burst').addEventListener('click',()=>{burst(w*(.2+Math.random()*.6),h*(.15+Math.random()*.42),85);});
 document.getElementById('nameForm').addEventListener('submit',e=>{e.preventDefault();const field=document.getElementById('visitorName');const name=field.value.trim();if(!name){field.focus();return;}const target=new URL('./greeting.html',window.location.href);target.searchParams.set('name',name);window.location.assign(target.href);});
+// Countdown to Vietnamese Lunar New Year 2027 (Vietnam time, UTC+7)
+const tetTarget=new Date('2027-02-06T00:00:00+07:00').getTime();
+const tetFields={days:document.getElementById('tetDays'),hours:document.getElementById('tetHours'),minutes:document.getElementById('tetMinutes'),seconds:document.getElementById('tetSeconds')};
+const tetNote=document.getElementById('tetNote');
+function updateTetCountdown(){let remain=Math.max(0,tetTarget-Date.now());const day=86400000,hour=3600000,minute=60000;const values={days:Math.floor(remain/day),hours:Math.floor(remain%day/hour),minutes:Math.floor(remain%hour/minute),seconds:Math.floor(remain%minute/1000)};for(const key in tetFields)tetFields[key].textContent=String(values[key]).padStart(2,'0');if(tetTarget-Date.now()<=0){tetNote.textContent='Chúc mừng năm mới Đinh Mùi 2027! ✦';clearInterval(tetTimer)}}
+updateTetCountdown();const tetTimer=setInterval(updateTetCountdown,1000);
+
 const soundButton=document.getElementById('sound');
 soundButton.addEventListener('click',()=>window.open('https://www.youtube.com/watch?v=jFmK00l2tFI','_blank','noopener'));
 
