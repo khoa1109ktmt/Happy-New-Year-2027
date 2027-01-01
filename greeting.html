@@ -31,20 +31,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 .sign strong{display:block;font:500 30px 'Cormorant Garamond',serif;color:#9b7540;letter-spacing:.04em;text-transform:none;margin-top:5px}
 .footer{text-align:center;color:#e3d2b3;font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 0}
 /* Little New Year goat companion */
-.goat{position:absolute;left:clamp(18px,5vw,48px);bottom:20px;width:112px;height:112px;z-index:2;pointer-events:none;transform-origin:50% 90%;animation:goat-bob 3.2s ease-in-out infinite;filter:drop-shadow(0 5px 3px #6f543322)}
+.goat{--goat-size:112px;position:absolute;left:18px;bottom:20px;width:var(--goat-size);height:var(--goat-size);z-index:2;pointer-events:none;transform-origin:50% 90%;animation:goat-run 13s ease-in-out infinite alternate;filter:drop-shadow(0 6px 4px #6f543344)}
 .goat .tail{transform-origin:82px 49px;animation:goat-tail .8s ease-in-out infinite alternate}
 .goat .ear-left,.goat .ear-right{transform-origin:center;animation:goat-ear 3.2s ease-in-out infinite}
-@keyframes goat-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes goat-run{0%{left:18px;transform:translateY(0) scaleX(1)}12%{transform:translateY(-7px) scaleX(1)}25%{transform:translateY(0) scaleX(1)}38%{transform:translateY(-6px) scaleX(1)}50%{left:calc(100% - var(--goat-size) - 18px);transform:translateY(0) scaleX(-1)}62%{transform:translateY(-7px) scaleX(-1)}75%{transform:translateY(0) scaleX(-1)}88%{transform:translateY(-6px) scaleX(-1)}100%{left:18px;transform:translateY(0) scaleX(1)}}
 @keyframes goat-tail{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
 @keyframes goat-ear{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-8deg)}95%{transform:rotate(5deg)}}
-@media(max-width:560px){.goat{width:76px;height:76px;left:16px;bottom:14px;opacity:.9}}
+@media(max-width:560px){.goat{--goat-size:76px;bottom:14px;opacity:.95;animation-duration:11s}}
 
 .controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
 button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{background:#4a3826}
 
 @media(max-width:560px){.wrap{padding:62px 13px 125px}.memory{padding:43px 26px 48px}.memory:before{inset:8px}.letter{font-size:18px}.stamp{width:60px;height:60px;right:23px;bottom:80px}.controls{top:12px;right:12px}.footer{font-size:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.goat{left:18px;transform:none}}
 </style>
 </head>
 <body>
