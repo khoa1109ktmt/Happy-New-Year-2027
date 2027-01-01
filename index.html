@@ -30,12 +30,15 @@ h1 span{display:block;font-size:.38em;letter-spacing:.34em;margin:20px 0 0 .34em
 .wishes span{border:1px solid #b99a5b50;border-radius:30px;padding:9px 16px;color:#d7c59f;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .signature{margin-top:44px;color:#a99b7d;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .signature b{display:block;font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:24px;letter-spacing:.08em;font-weight:500;margin-top:8px;text-transform:none}
-.actions{position:fixed;z-index:4;right:22px;top:20px;display:flex;gap:9px}
+.actions{position:fixed;z-index:4;right:22px;top:20px;display:flex;align-items:center;gap:9px}
+.site-visits{margin:0;display:flex;flex-direction:row;align-items:center;gap:9px;padding:6px 12px;border:1px solid #b99a5b55;border-radius:99px;background:#12120fbd;backdrop-filter:blur(10px);color:#d8bd83;min-height:38px}
+.site-visits-label{font-size:9px;letter-spacing:.12em;color:#b9a77e;white-space:nowrap}
+.site-visits .counterapi{min-height:24px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px;white-space:nowrap}
 button{font:inherit;color:#d9c79f;background:#12120fbd;border:1px solid #b99a5b55;border-radius:99px;padding:10px 15px;font-size:11px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:var(--gold);background:#292317}
 .bottom{position:absolute;bottom:20px;left:0;right:0;color:#756d5d;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
 
-@media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%)}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
+@media(max-width:560px){.topline{top:25px;font-size:8px;letter-spacing:.22em}.actions{top:auto;bottom:48px;right:50%;transform:translateX(50%);gap:6px}.site-visits{gap:5px;padding:6px 8px}.site-visits-label{font-size:7px;letter-spacing:.06em}.site-visits .counterapi{font-size:10px}.actions button{padding:9px 11px;font-size:10px}.bottom{bottom:17px}.card{padding-bottom:80px}.wishes{gap:7px}.wishes span{font-size:9px;padding:8px 12px}}
 
 /* Compact Lunar New Year countdown inside the hero card */
 .tet-countdown{width:min(470px,100%);margin:28px auto 0;padding:17px 16px 15px;border-top:1px solid #b99a5b55;background:linear-gradient(180deg,#b99a5b0b,#17140f44);border-radius:14px}
@@ -104,7 +107,13 @@ button:hover{border-color:var(--gold);background:#292317}
 </head>
 <body>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<div class="actions"><button id="burst" type="button">✦ Pháo hoa</button></div>
+<div class="actions">
+<button id="burst" type="button">✦ Pháo hoa</button>
+<div class="site-visits" aria-label="Tổng lượt ghé thăm website">
+  <span class="site-visits-label">✦ LƯỢT GHÉ THĂM</span>
+  <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt" icon="eye" color="#d8bd83" bg="transparent" noLink="true" style="min-height:24px"></div>
+</div>
+</div>
 <main>
 <div class="topline">A new chapter begins</div>
 <section class="card" aria-label="Lời chúc mừng năm mới">
@@ -140,10 +149,6 @@ button:hover{border-color:var(--gold);background:#292317}
     <div class="tet-unit"><strong id="tetMinutes">--</strong><span>Phút</span></div>
     <div class="tet-unit"><strong id="tetSeconds">--</strong><span>Giây</span></div>
   </div>
-</div>
-<div class="site-visits" aria-label="Tổng lượt ghé thăm website">
-  <span class="site-visits-label">✦ LƯỢT GHÉ THĂM ✦</span>
-  <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt" icon="eye" color="#d8bd83" bg="transparent" noLink="true" style="min-height:30px"></div>
 </div>
 </section>
 <div class="bottom">Make every moment golden · 2027</div>
