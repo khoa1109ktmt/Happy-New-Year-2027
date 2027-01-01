@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211b16">
+<title>Một trang ký ức · Happy New Year 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3d3025;--paper:#f4ead5;--gold:#b18a4d;--muted:#89765f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;background:radial-gradient(ellipse at 50% 15%,#69533b 0,#30271f 52%,#171513 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+#sparkles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;min-height:100vh;padding:38px 18px 90px;display:flex;align-items:center;justify-content:center}
+.memory{width:min(760px,100%);position:relative;background:linear-gradient(135deg,#f8f0df,#eee0c5);padding:clamp(28px,6vw,66px);box-shadow:0 28px 90px #0008;transform:rotate(-.35deg);border:1px solid #fff8;animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+.memory:before{content:"";position:absolute;inset:11px;border:1px solid #b89a6b88;pointer-events:none}
+.memory:after{content:"";position:absolute;top:0;left:50%;width:120px;height:27px;transform:translateX(-50%) rotate(-2deg);background:#d5bd8b99;box-shadow:0 2px 4px #5b432422}
+@keyframes arrive{from{opacity:0;transform:translateY(30px) rotate(-1.5deg)}to{opacity:1;transform:translateY(0) rotate(-.35deg)}}
+.kicker{text-align:center;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.year{text-align:center;font:500 clamp(58px,12vw,100px)/.9 'Cormorant Garamond',serif;color:#9e7944;letter-spacing:.03em;margin:0}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px 0;color:#a98a5a}.rule:before,.rule:after{content:"";width:70px;height:1px;background:#b89a6b}
+.rule span{font-size:18px}
+.intro{text-align:center;font:italic 22px 'Cormorant Garamond',serif;color:#76634d;margin:0 0 12px}
+.name{min-height:72px;text-align:center;font:600 clamp(36px,7vw,58px)/1.15 'Cormorant Garamond',serif;color:#7e552b;margin:0 auto 24px;overflow-wrap:anywhere}
+.cursor{display:inline-block;width:2px;height:.85em;background:#9e7944;margin-left:5px;vertical-align:-.04em;animation:blink .8s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+.letter{max-width:570px;margin:0 auto;font:20px/1.75 'Patrick Hand',cursive;color:#554536}
+.line{opacity:0;transform:translateY(8px);transition:opacity .9s,transform .9s}.line.show{opacity:1;transform:none}
+.stamp{position:absolute;right:clamp(25px,7vw,75px);bottom:90px;border:2px solid #b66e57;color:#b66e57;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;text-align:center;font-size:9px;letter-spacing:.1em;transform:rotate(13deg);opacity:.78}
+.sign{text-align:right;margin:34px auto 0;max-width:570px;color:#8b765c;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}.sign.show{opacity:1}
+.sign strong{display:block;font:500 30px 'Cormorant Garamond',serif;color:#9b7540;letter-spacing:.04em;text-transform:none;margin-top:5px}
+.footer{text-align:center;color:#e3d2b3;font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin:28px 0 0}
+.controls{position:fixed;z-index:3;top:18px;right:18px;display:flex;gap:8px}
+button{border:1px solid #d7c29a88;background:#211b16cc;color:#f2e4c8;padding:10px 15px;border-radius:30px;font:11px 'Be Vietnam Pro',sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{background:#4a3826}
+.music-frame{position:fixed;z-index:4;left:16px;bottom:16px;width:min(320px,calc(100vw - 32px));background:#090909;border:1px solid #d8bd83;border-radius:12px;overflow:hidden;box-shadow:0 8px 35px #0008}.music-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.music-note{font-size:10px;color:#ead9b4;text-align:center;padding:7px}
+@media(max-width:560px){.wrap{padding:62px 13px 125px}.memory{padding:43px 26px 48px}.memory:before{inset:8px}.letter{font-size:18px}.stamp{width:60px;height:60px;right:23px;bottom:80px}.controls{top:12px;right:12px}.footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sparkles"></canvas>
+<div class="controls"><button id="musicToggle">♫ Tắt nhạc</button><button onclick="location.href='index.html'">↶ Nhập tên khác</button></div>
+<div class="wrap"><article class="memory">
+<p class="kicker">A little memory to keep · 01.01.2027</p>
+<h1 class="year">2027</h1><div class="rule"><span>✦</span></div>
+<p class="intro">Gửi đến</p>
+<h2 class="name"><span id="typedName"></span><i class="cursor" id="cursor"></i></h2>
+<div class="letter">
+<p class="line" id="line1">Một năm mới lại bắt đầu, mang theo những trang giấy trắng và thật nhiều điều chưa được viết nên.</p>
+<p class="line" id="line2">Mong bạn luôn giữ được nụ cười trong những ngày bình thường, đủ mạnh mẽ để đi qua thử thách và đủ dịu dàng để trân trọng những điều nhỏ bé.</p>
+<p class="line" id="line3">Chúc năm 2027 của bạn ngập tràn sức khỏe, bình an, may mắn và những cuộc gặp gỡ thật đẹp. Những ước mơ còn dang dở rồi sẽ có ngày thành hiện thực.</p>
+<p class="line" id="line4">Hãy biến năm nay thành một kỷ niệm thật đáng nhớ nhé!</p>
+</div>
+<div class="sign" id="signature">With warmest wishes<strong>Andiez-MiddleG</strong></div>
+<div class="stamp">HAPPY<br>NEW YEAR<br>✦ 2027 ✦</div>
+</article></div>
+<p class="footer">May this year become a beautiful memory</p>
+<div class="music-frame" id="musicFrame"><iframe title="Ngày Xuân Long Phụng Sum Vầy" src="https://www.youtube.com/embed/jFmK00l2tFI?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="music-note">Nếu trình duyệt chặn tự phát có tiếng, hãy nhấn Play trong khung video.</div></div>
+<script>
+(()=>{const params=new URLSearchParams(location.search);const raw=(params.get('name')||'Người bạn thân mến').trim().slice(0,40);const nameNode=document.getElementById('typedName');let i=0;function type(){if(i<raw.length){nameNode.textContent+=raw.charAt(i++);setTimeout(type,105)}else{document.getElementById('cursor').style.display='none';['line1','line2','line3','line4'].forEach((id,index)=>setTimeout(()=>document.getElementById(id).classList.add('show'),450+index*1250));setTimeout(()=>document.getElementById('signature').classList.add('show'),5700)}}setTimeout(type,750);
+const music=document.getElementById('musicFrame'),toggle=document.getElementById('musicToggle');let on=true;toggle.addEventListener('click',()=>{if(on){music.style.display='none';toggle.textContent='♫ Mở nhạc';on=false}else{music.style.display='block';toggle.textContent='♫ Tắt nhạc';on=true}});
+const c=document.getElementById('sparkles'),x=c.getContext('2d');let dots=[];function resize(){const d=Math.min(devicePixelRatio||1,1.5);c.width=innerWidth*d;c.height=innerHeight*d;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';x.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();for(let n=0;n<75;n++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.8,a:Math.random()*6.28,s:.004+Math.random()*.012});function draw(){x.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.a+=p.s;x.globalAlpha=.18+.48*(.5+.5*Math.sin(p.a));x.fillStyle='#f4d99c';x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}requestAnimationFrame(draw)}draw();
+})();
+</script>
+</body></html>
