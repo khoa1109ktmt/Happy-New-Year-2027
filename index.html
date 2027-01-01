@@ -56,6 +56,10 @@ button:hover{border-color:var(--gold);background:#292317}
 .tet-unit span{display:block;margin-top:5px;color:#b9a77e;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:560px){.tet-countdown{margin-top:20px;padding:13px 10px 11px}.tet-clock{gap:5px}.tet-unit{padding:8px 2px 7px}.tet-unit strong{font-size:23px}.tet-unit span{font-size:7px;letter-spacing:.07em}.signature{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.site-visits{margin:20px auto 0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#d8bd83}
+.site-visits-label{font-size:9px;letter-spacing:.22em;color:#a99b7d}
+.site-visits .counterapi{min-height:30px;font-family:'Be Vietnam Pro',sans-serif;font-size:12px}
+
 
 /* Enlarge the lower greeting and countdown area by about 20% */
 .sub{font-size:15.6px;max-width:660px;margin-top:22px;color:#d0c5af;font-weight:400}
@@ -137,6 +141,10 @@ button:hover{border-color:var(--gold);background:#292317}
     <div class="tet-unit"><strong id="tetSeconds">--</strong><span>Giây</span></div>
   </div>
 </div>
+<div class="site-visits" aria-label="Tổng lượt ghé thăm website">
+  <span class="site-visits-label">✦ LƯỢT GHÉ THĂM ✦</span>
+  <div class="counterapi" ns="khoa1109ktmt.github.io" key="happy-new-year-2027" label="lượt" icon="eye" color="#d8bd83" bg="transparent" noLink="true" style="min-height:30px"></div>
+</div>
 </section>
 <div class="bottom">Make every moment golden · 2027</div>
 </main>
@@ -166,5 +174,6 @@ updateTetCountdown();const tetTimer=setInterval(updateTetCountdown,1000);
 
 })();
 </script>
+<script src="https://counterapi.com/c.js?ns=khoa1109ktmt.github.io" async></script>
 </body>
 </html>
